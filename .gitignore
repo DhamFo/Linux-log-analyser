@@ -1,0 +1,19 @@
+
+# Actual system logs
+/sample_logs/system.log
+/sample_logs/ssh_real.log
+
+# Private and real reports
+/reports/real_*.csv
+/reports/private_*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.env/
+
+# Editor settings
+.vscode/

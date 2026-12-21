@@ -1,0 +1,121 @@
+
+# Linux Log Analyser
+
+A Python-based cybersecurity project that analyses
+Linux authentication logs to identify potentially
+suspicious login activities.
+
+## Project Objective
+
+The objective of this project is to automate the
+analysis of Linux authentication logs and help
+identify suspicious login patterns.
+
+## Features
+
+- Reads Linux authentication logs.
+- Detects failed login attempts.
+- Detects successful login attempts.
+- Extracts source IP addresses.
+- Counts authentication attempts by IP.
+- Identifies repeated failed login attempts.
+- Performs time-based detection (when supported
+  by the selected analyser).
+- Generates security summaries.
+
+## Technologies Used
+
+- Python 3
+- Kali Linux
+- Linux systemd journal
+- Regular Expressions
+- CSV
+
+## Project Structure
+
+```text
+linux-log-analyser/
+├── log_analyser.py
+├── real_log_analyser.py
+├── sample_logs/
+│   └── ssh.log
+├── reports/
+│   └── sample_report.csv
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## Requirements
+
+- Python 3
+- Linux operating system
+- SSH authentication logs for real log analysis
+
+No external Python packages are currently required.
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Navigate into the project:
+
+```bash
+cd linux-log-analyser
+```
+
+Run the sample analyser:
+
+```bash
+python3 log_analyser.py
+```
+
+For real system log analysis, first export
+SSH journal entries:
+
+```bash
+sudo journalctl -u ssh --since "24 hours ago" \
+-o short-iso --no-pager > sample_logs/ssh_real.log
+```
+
+Run:
+
+```bash
+python3 real_log_analyser.py
+```
+
+## Detection Logic
+
+The analyser identifies failed and successful
+SSH authentication events using message patterns.
+
+Repeated authentication failures can be flagged
+using configurable thresholds.
+
+## Testing
+
+The project was tested using fictional SSH
+authentication records and real SSH journal
+events from a Kali Linux environment.
+
+## Limitations
+
+- Detection depends on available log sources.
+- Different Linux distributions may use different
+  authentication log formats.
+- Repeated failures do not automatically prove
+  malicious activity.
+- Current detection patterns cover selected
+  SSH authentication events only.
+
+## Disclaimer
+
+This project is developed for educational and
+defensive cybersecurity purposes.
+
+Only analyse systems and logs that you are
+authorised to access.
