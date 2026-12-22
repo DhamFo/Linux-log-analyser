@@ -22,6 +22,13 @@ identify suspicious login patterns.
 - Performs time-based detection (when supported
   by the selected analyser).
 - Generates security summaries.
+- Detects repeated failed SSH logins within a
+  configurable time window.
+- Uses a sliding-window algorithm for detection.
+- Groups authentication failures by source IP.
+- Detects multiple suspicious login bursts.
+- Supports IPv4 and IPv6 source addresses.
+- Generates time-based security alerts.
 
 ## Technologies Used
 
@@ -101,6 +108,11 @@ using configurable thresholds.
 The project was tested using fictional SSH
 authentication records and real SSH journal
 events from a Kali Linux environment.
+
+- Tested five failed login attempts within 60 seconds.
+- Verified that attempts spread across more than
+  60 seconds do not trigger alerts.
+- Tested multiple attack bursts from the same IP.
 
 ## Limitations
 

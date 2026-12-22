@@ -5,6 +5,7 @@
 
 # Private and real reports
 /reports/real_*.csv
+/reports/ssh.csv
 /reports/private_*.csv
 
 # Python cache

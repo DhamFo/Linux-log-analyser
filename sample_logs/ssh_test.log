@@ -1,0 +1,10 @@
+2026-12-21T10:00:01-05:00 kali sshd[1001]: Failed password for admin from 192.168.1.50 port 5001 ssh2
+2026-12-21T10:00:10-05:00 kali sshd[1002]: Failed password for admin from 192.168.1.50 port 5002 ssh2
+2026-12-21T10:00:20-05:00 kali sshd[1003]: Failed password for admin from 192.168.1.50 port 5003 ssh2
+2026-12-21T10:00:30-05:00 kali sshd[1004]: Failed password for admin from 192.168.1.50 port 5004 ssh2
+2026-12-21T10:00:40-05:00 kali sshd[1005]: Failed password for admin from 192.168.1.50 port 5005 ssh2
+2026-12-21T10:05:01-05:00 kali sshd[1006]: Failed password for admin from 192.168.1.50 port 5006 ssh2
+2026-12-21T10:05:10-05:00 kali sshd[1007]: Failed password for admin from 192.168.1.50 port 5007 ssh2
+2026-12-21T10:05:20-05:00 kali sshd[1008]: Failed password for admin from 192.168.1.50 port 5008 ssh2
+2026-12-21T10:05:30-05:00 kali sshd[1009]: Failed password for admin from 192.168.1.50 port 5009 ssh2
+2026-12-21T10:05:40-05:00 kali sshd[1010]: Failed password for admin from 192.168.1.50 port 5010 ssh2
