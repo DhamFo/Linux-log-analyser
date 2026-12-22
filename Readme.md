@@ -43,6 +43,33 @@ identify suspicious login patterns.
 - Generates an alert for potentially suspicious authentication activity.
 - Does not treat a successful login after failures as proof of account compromise.
 
+### 4: Sudo Activity Monitoring
+
+Monitors privileged command execution and
+detects suspicious sudo authentication activity.
+
+#### Capabilities
+
+- Successful sudo command detection
+- Failed sudo authentication detection
+- Username extraction
+- Timestamp extraction
+- Repeated authentication failure detection
+- Sensitive administrative command detection
+
+#### Detection Mechanisms
+
+- Journal-based log analysis
+- Rule-based command monitoring
+- Five-minute authentication failure threshold
+
+#### Testing
+
+- Successful sudo execution
+- Failed sudo authentication
+- Repeated failed authentication
+- Sensitive administrative command detection
+
 ## Technologies Used
 
 - Python 3

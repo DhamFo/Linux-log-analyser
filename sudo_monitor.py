@@ -7,7 +7,7 @@ def monitor_sudo_activity():
 	print("\n===== SUDO ACTIVITY MONITORING =====\n")
 
 	try:
-		result = subprocess.run(["sudo", "journalctl", "--no-pager"], capture_output=True , text=True, check=True)
+		result = subprocess.run(["sudo", "journalctl", "--since", "24 hours ago" , "--no-pager"], capture_output=True , text=True, check=True)
 
 		logs = result.stdout.splitlines()
 		detected = 0
@@ -34,6 +34,7 @@ def monitor_sudo_activity():
 				detected += 1
 
 			# Detect successful sudo command execution
+
 			elif "COMMAND=" in log:
 
 				user = re.search(r"sudo\[\d+\]:\s+(\w+)\s*:", log)
@@ -43,6 +44,23 @@ def monitor_sudo_activity():
 				username = user.group(1) if user else "Unknown"
 				executed_command = command.group(1) if command else "Unknown"
 				timestamp_event = timestamp.group(1) if timestamp else "Unknown"
+
+				# Suspicious administrative command detection
+
+				suspicious_command = ["useradd", "usermod", "passwd", "visudo", "iptables", "systemctl disable", "systemctl stop", "chmod", "chown"]
+				command_lower = executed_command.lower()
+
+				for suspicious in suspicious_command:
+
+					if suspicious in command_lower:
+
+
+						print("[HIGH ALERT] Sensitive administrative command detected!")
+						print(f"User: {username}")
+						print(f"Command: {executed_command}")
+						print(f"Category: {suspicious}")
+						print()
+						break
 
 				print("SUDO COMMAND DETECTED")
 				print(f"User: {username}")
