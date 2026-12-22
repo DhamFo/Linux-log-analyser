@@ -11,6 +11,8 @@ def monitor_sudo_activity():
 
 		logs = result.stdout.splitlines()
 		detected = 0
+		failed_attempts = {}
+
 		for log in logs:
 
 			# Ignore entries unrelated to sudo
@@ -49,6 +51,36 @@ def monitor_sudo_activity():
 				print(f"Log: {log}\n")
 
 				detected +=1
+
+		recent_result = subprocess.run(["sudo", "journalctl", "--since", "5 minutes ago" , "--no-pager"], capture_output=True , text=True, check=True)
+
+		recent_log = recent_result.stdout.splitlines()
+
+		for log in recent_log:
+
+			if "authentication failure" in log.lower() or "incorrect password" in log.lower():
+
+				user = re.search(r"user=(\w+)",log)
+				username = user.group(1) if user else "Unknown"
+				failed_attempts[username] = (failed_attempts.get(username, 0) + 1)
+
+		print("\n===== REPEATED SUDO FAILURE DETECTION =====\n")
+
+		for username, count in failed_attempts.items():
+
+			if count >= 3:
+
+				print("[HIGH ALERT] Repeated sudo failures!")
+				print(f"User: {username}")
+				print(f"Failed attempts: {count}")
+				print("Time window: 5 minutes\n")
+
+			else:
+
+				print(f"User: {username}")
+				print(f"Failed attempts: {count}")
+				print("No repeated failure alert.\n")
+
 		if detected == 0:
            		 print("No sudo activity detected.")
 
