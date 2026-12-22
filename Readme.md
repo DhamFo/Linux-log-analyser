@@ -13,6 +13,8 @@ identify suspicious login patterns.
 
 ## Features
 
+### 1. Failed and Successful login detection
+
 - Reads Linux authentication logs.
 - Detects failed login attempts.
 - Detects successful login attempts.
@@ -22,6 +24,9 @@ identify suspicious login patterns.
 - Performs time-based detection (when supported
   by the selected analyser).
 - Generates security summaries.
+
+### 2. Time-based SSH brute force detection
+
 - Detects repeated failed SSH logins within a
   configurable time window.
 - Uses a sliding-window algorithm for detection.
@@ -29,6 +34,14 @@ identify suspicious login patterns.
 - Detects multiple suspicious login bursts.
 - Supports IPv4 and IPv6 source addresses.
 - Generates time-based security alerts.
+
+### 3. Authentication Correlation
+
+- Correlates repeated failed authentication attempts with a subsequent successful login.
+- Checks whether the successful login comes from the same source IP.
+- Uses a five-minute correlation window after the detected failure sequence.
+- Generates an alert for potentially suspicious authentication activity.
+- Does not treat a successful login after failures as proof of account compromise.
 
 ## Technologies Used
 
@@ -109,10 +122,19 @@ The project was tested using fictional SSH
 authentication records and real SSH journal
 events from a Kali Linux environment.
 
+### Time-based SSH brute force tests
+
 - Tested five failed login attempts within 60 seconds.
 - Verified that attempts spread across more than
   60 seconds do not trigger alerts.
 - Tested multiple attack bursts from the same IP.
+
+### Authentication Correlation Tests
+
+- Same IP with repeated failures followed by success: alert generated.
+- Successful login from a different IP: no correlation alert.
+- No successful login after failures: no correlation alert.
+- Successful login outside the five-minute window: no correlation alert.
 
 ## Limitations
 

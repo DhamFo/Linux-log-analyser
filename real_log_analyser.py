@@ -1,6 +1,6 @@
 import re
 from datetime import datetime, timedelta
-from collections import Counter,defaultdict, deque 
+from collections import Counter,defaultdict, deque
 import ipaddress
 
 log_file = "sample_logs/ssh_real.log"
@@ -12,8 +12,10 @@ failed_ips = Counter()
 succ_ips = Counter()
 
 failed_events = defaultdict(deque)
+successful_events = defaultdict(list)
 
 TIME_WINDOW = timedelta(seconds=60)
+CORRELATION_WINDOW = timedelta(minutes=5)
 THRESHOLD = 5
 
 alerts = []
@@ -48,7 +50,7 @@ with open(log_file, "r", errors = "replace") as f:
 			successful += 1
 			if ip:
 				succ_ips[ip] += 1
-
+				successful_events[ip].append(timestamp)
 
 for ip, timestamps in failed_events.items():
 
@@ -75,6 +77,28 @@ for ip, timestamps in failed_events.items():
 		elif len(window) < THRESHOLD:
 			alert_generated = False
 
+
+correlated_alerts = []
+
+for alert in alerts:
+
+	ip = alert["ip"]
+	last_failed = alert["last_attempt"]
+
+	for success_time in successful_events.get(ip, []):
+
+		time_diff = success_time - last_failed
+
+		if timedelta(0) <= time_diff <= CORRELATION_WINDOW:
+			correlated_alerts.append({
+                                "ip":ip,
+                                "failed_attempts":alert["attempts"],
+                                "first_failure":alert["first_attempt"],
+                                "last_failure":last_failed,
+				"successful_login": success_time
+			})
+
+			break
 print("\n===== TIME-BASED SECURITY ALERTS =====")
 
 if alerts:
@@ -90,3 +114,21 @@ if alerts:
 
 else:
     print("No time-based suspicious activity detected.")
+
+
+print("\n===== AUTHENTICATION CORRELATION ALERTS =====")
+
+if correlated_alerts:
+
+    for alert in correlated_alerts:
+
+        print("\nWARNING: Suspicious authentication sequence!")
+
+        print("Source IP:", alert["ip"])
+        print("Failed attempts:", alert["failed_attempts"])
+        print("First failure:", alert["first_failure"])
+        print("Last failure:", alert["last_failure"])
+        print("Successful login:", alert["successful_login"])
+
+else:
+    print("No suspicious authentication correlation detected.")
