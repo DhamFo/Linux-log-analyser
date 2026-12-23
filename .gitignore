@@ -4,9 +4,7 @@
 /sample_logs/ssh_real.log
 
 # Private and real reports
-/reports/real_*.csv
 /reports/ssh.csv
-/reports/private_*.csv
 
 # Python cache
 __pycache__/

@@ -1,5 +1,6 @@
 import os
 import csv
+from collections import Counter
 from datetime import datetime
 
 REPORT_DIR = "reports"
@@ -19,9 +20,65 @@ def export_security_report(events):
 		for event in events:
 			writer.writerow(event)
 
-		print("\n===== CSV SECURITY REPORT =====")
-		print(f"Report generated: {REPORT_FILE}")
-		print(f"Total events exported: {len(events)}")
+	print("\n===== CSV SECURITY REPORT =====")
+	print(f"Report generated: {REPORT_FILE}")
+	print(f"Total events exported: {len(events)}")
+
+	generate_report_summary(events)
+
+def generate_report_summary(events):
+
+	severity_counts = Counter(event.get("Severity", "UNKNOWN").upper() for event in events)
+	event_counts = Counter(event.get("Event Type", "UNKNOWN") for event in events)
+
+	total_events = len(events)
+
+	print("\n======================================")
+	print("       SECURITY REPORT SUMMARY")
+	print("======================================")
+
+	print(f"\nTotal Security Events : {total_events}")
+
+	print("\n----- SEVERITY STATISTICS -----")
+
+	for severity in ["CRITICAL", "HIGH", "MEDIUM", "LOW"]:
+
+		count = severity_counts.get(severity, 0)
+		percentage = (count/total_events*100) if count else 0
+
+		print(f"{severity:<10}: {count} ({percentage:.1f}%)")
+
+	unknown = severity_counts.get("UNKNOWN", 0)
+
+	if unknown:
+		print(f"{'UNKNOWN':<10}: {unknown}")
+
+	print("\n----- EVENT TYPE STATISTICS -----")
+
+	for event_type, count in event_counts.items():
+		print(f"{event_type:<25}: {count}")
+
+	print("\n----- OVERALL SECURITY STATUS -----")
+
+	if severity_counts.get("CRITICAL", 0) > 0:
+		print("STATUS: CRITICAL - Immediate attention required")
+
+	elif severity_counts.get("HIGH", 0) > 0:
+		print("STATUS: HIGH RISK - Investigation recommended")
+
+	elif severity_counts.get("MEDIUM", 0) > 0:
+		print("STATUS: MODERATE - Review security events")
+
+	elif severity_counts.get("LOW", 0) > 0:
+		print("STATUS: LOW - Minor security events detected")
+
+	else:
+		print("STATUS: NO CLASSIFIED SECURITY EVENTS")
+
+	print("\n======================================")
+	print("       END OF SECURITY SUMMARY")
+	print("======================================")
+
 
 if __name__ == "__main__":
 	sample_events = [

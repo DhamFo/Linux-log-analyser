@@ -37,7 +37,7 @@ def monitor_sudo_activity():
 					"Timestamp":timestamp,
 					"Event Type": "SUDO_FAILURE",
 					"Username": username,
-					"Source IP":"Loacl",
+					"Source IP":"LOCAL",
 					"Severity": "HIGH",
 					"Description":"Failed sudo authentication"
 				})
@@ -56,7 +56,10 @@ def monitor_sudo_activity():
 				user = re.search(r"sudo\[\d+\]:\s+(\w+)\s*:", log)
 				timestamp = re.search(r"^(\S+\s+\S+\s+\S+)", log)
 				command = re.search(r"COMMAND=(.*)", log)
-
+	
+				if command and "journalctl" in command.group(1):
+					continue
+					
 				username = user.group(1) if user else "Unknown"
 				executed_command = command.group(1) if command else "Unknown"
 				timestamp_event = timestamp.group(1) if timestamp else "Unknown"
@@ -87,7 +90,7 @@ def monitor_sudo_activity():
                                         "Timestamp":timestamp_event,
                                         "Event Type":Event_type,
                                         "Username": username,
-                                        "Source IP":"Loacl",
+                                        "Source IP":"LOCAL",
                                         "Severity": severity,
                                         "Description":executed_command
                                 })
@@ -135,9 +138,9 @@ def monitor_sudo_activity():
 				security_events.append({
 
                                         "Timestamp":"5-minute detection window",
-                                        "Event Type":"REAPEATED_SUDO_FAILURE",
+                                        "Event Type":"REPEATED_SUDO_FAILURE",
                                         "Username": username,
-                                        "Source IP":"Loacl",
+                                        "Source IP":"LOCAL",
                                         "Severity": "HIGH",
                                         "Description":f"{count} sudo authentication failures within 5 minutes"
                                 })

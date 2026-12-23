@@ -48,6 +48,18 @@ identify suspicious login patterns.
 Monitors privileged command execution and
 detects suspicious sudo authentication activity.
 
+### 5: Security Report Summary and Severity Statistics
+
+- Generates consolidated CSV security reports.
+- Calculates total detected security events.
+- Displays severity statistics for CRITICAL, HIGH, MEDIUM and LOW events.
+- Calculates the percentage distribution of each severity level.
+- Categorizes events by event type.
+- Displays an overall security status based on detected severity.
+- Integrates SSH and SUDO security events into a single report.
+
+**Output:**```Terminal security summary and reports/security_report.csv.```
+
 #### Capabilities
 
 - Successful sudo command detection
