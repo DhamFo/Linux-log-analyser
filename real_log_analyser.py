@@ -42,7 +42,7 @@ with open(log_file, "r", errors = "replace") as f:
 			except ValueError:
                         	pass
 
-		match_user = re.search(r'(?::Failed password for|Accepted password for|Failed publickey for|Accepted publickey for|Invalid user)\s+(\S+)', line, re.IGNORECASE)
+		match_user = re.search(r'(?:Failed password for (?:invalid user )?|Accepted password for |Failed publickey for (?:invalid user )?|Accepted publickey for|Invalid user)(\S+)', line, re.IGNORECASE)
 
 		if match_user:
 			username = match_user.group(1)
@@ -51,18 +51,17 @@ with open(log_file, "r", errors = "replace") as f:
 			failed += 1
 			if ip:
 				failed_ips[ip] +=1
-				failed_events[ip].append(timestamp)
+				failed_events[(ip, username)].append(timestamp)
 
 		elif re.search(r'Accepted password|Accepted publickey',line, re.IGNORECASE): 
 			successful += 1
 			if ip:
 				succ_ips[ip] += 1
-				successful_events[ip].append(timestamp)
+				successful_events[(ip, username)].append(timestamp)
 
-for ip, timestamps in failed_events.items():
+for (ip, username), timestamps in failed_events.items():
 
 	window = deque()
-	alert_generated = False
 
 	for current_time in timestamps:
 
@@ -71,7 +70,7 @@ for ip, timestamps in failed_events.items():
 		while current_time - window[0] > TIME_WINDOW:
 			window.popleft()
 
-		if len(window) >= THRESHOLD:
+		if len(window) == THRESHOLD:
 
 			alerts.append({
 				"ip":ip,
@@ -81,10 +80,6 @@ for ip, timestamps in failed_events.items():
 				"last_attempt":current_time
 			})
 
-			alert_generated = True
-		elif len(window) < THRESHOLD:
-			alert_generated = False
-
 
 correlated_alerts = []
 
@@ -92,8 +87,9 @@ for alert in alerts:
 
 	ip = alert["ip"]
 	last_failed = alert["last_attempt"]
+	username = alert["username"]
 
-	for success_time in successful_events.get(ip, []):
+	for success_time in successful_events.get((ip, username), []):
 
 		time_diff = success_time - last_failed
 
