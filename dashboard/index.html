@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Security Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+	        <h1>Linux Security Dashboard</h1>
+	        <p>Real-Time Security Monitoring</p>
+	</header>
+	<main>
+		<section class="stats">
+			<div class="card">
+				<h3>Total Events</h3>
+                		<p id="total-events">0</p>
+			</div>
+			<div class="card">
+		        	<h3>Failed Logins</h3>
+		       		<p id="failed-logins">0</p>
+		    	</div>
+		    	<div class="card">
+				<h3>Suspicious IPs</h3>
+				<p id="suspicious-ips">0</p>
+			</div>
+
+			<div class="card">
+				<h3>Sudo Activity</h3>
+				<p id="sudo-activity">0</p>
+			</div>
+		</section>
+		
+		<section class="panel">
+            		<h2>Security Overview</h2>
+            		<canvas id="securityChart"></canvas>
+        	</section>
+        	
+        	<section class="panel">
+		    <h2>Security Alerts</h2>
+		    <div id="alerts">
+		        <p>No alerts loaded.</p>
+		    </div>
+        	</section>
+	</main>
+	
+	<footer>
+        Linux Security Log Analyzer | Security Dashboard
+    	</footer>
+
+    	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    	<script src="script.js"></script>
+
+</body>
+</html>
