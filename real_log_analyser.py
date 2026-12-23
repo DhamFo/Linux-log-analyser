@@ -1,6 +1,7 @@
 import re
 import ipaddress
 from datetime import datetime, timedelta
+from sudo_monitor import monitor_sudo_activity
 from csv_reporter import export_security_report
 from collections import Counter,defaultdict, deque
 
@@ -172,7 +173,22 @@ for alert in correlated_alerts:
             		f'followed by successful login'
         	)
 	})
-	
+
+# Collect SUDO security events
+
+print("\nCollecting SUDO activity...")
+
+sudo_events = monitor_sudo_activity()
+
+# Combine SSH and SUDO events
+
+security_events.extend(sudo_events)
+
 # Generate CSV report
 
 export_security_report(security_events)
+
+print("\n===== CONSOLIDATED SECURITY REPORT =====")
+print(f"Total security events: {len(security_events)}")
+print(f"SSH events: {len(security_events) - len(sudo_events)}")
+print(f"SUDO events: {len(sudo_events)}")

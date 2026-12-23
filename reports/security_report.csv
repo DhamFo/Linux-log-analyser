@@ -1,2 +1,51 @@
 Timestamp,Event Type,Username,Source IP,Severity,Description
 2026-12-23 12:00:40,TIME_BASED_SSH_ALERT,kali,192.168.1.70,HIGH,5 failed login attempts within the detection window
+Dec 22 07:24:40,Sudo Command,kali,Loacl,LOW,/usr/bin/cat var/log/auth.log
+Dec 22 07:25:00,Sudo Command,kali,Loacl,LOW,/usr/bin/ls var/log/
+Dec 22 07:26:57,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl -t sudo --np-pager -n 20
+Dec 22 07:27:18,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl -t sudo --no-pager -n 20
+Dec 22 07:29:33,Sudo Command,kali,Loacl,LOW,/usr/bin/whoami
+Dec 22 07:29:45,Sudo Command,kali,Loacl,LOW,/usr/bin/apt update
+Dec 22 07:30:48,SUDO_FAILURE,kali,Loacl,HIGH,Failed sudo authentication
+Dec 22 07:31:00,Sudo Command,kali,Loacl,LOW,/usr/bin/whoami
+Dec 22 07:31:16,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl -t sudo --no-pager -n 30
+Dec 22 07:35:31,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 08:02:15,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl -t sudo --no-pager -n 30
+Dec 22 08:13:37,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 08:16:27,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 08:31:42,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 08:33:15,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 08:33:46,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 09:49:38,SUDO_FAILURE,kali,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:49:48,SUDO_FAILURE,Unknown,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:49:57,Sudo Command,kali,Loacl,LOW,/usr/bin/whoami
+Dec 22 09:53:35,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 09:53:35,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 09:55:17,SUDO_FAILURE,kali,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:55:26,SUDO_FAILURE,Unknown,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:55:36,SUDO_FAILURE,kali,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:55:43,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 09:55:43,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 09:56:01,SUDO_FAILURE,kali,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:56:11,SUDO_FAILURE,Unknown,Loacl,HIGH,Failed sudo authentication
+Dec 22 09:56:19,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 09:56:19,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 10:09:52,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 10:09:52,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 10:10:37,Sensitive sudo command,kali,Loacl,HIGH,/usr/bin/passwd --status kali
+Dec 22 10:10:55,Sensitive sudo command,kali,Loacl,HIGH,/usr/sbin/iptables -L
+Dec 22 10:11:28,Sensitive sudo command,kali,Loacl,HIGH,/usr/sbin/visudo -c
+Dec 22 10:11:45,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 10:11:45,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 10:12:45,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --no-pager
+Dec 22 10:12:45,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 10:14:22,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 22 10:14:22,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 22 10:17:57,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 22 10:17:57,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 23 05:37:49,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 23 05:44:04,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 23 05:47:45,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 23 05:59:36,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager
+Dec 23 05:59:36,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '5 minutes ago' --no-pager
+Dec 23 05:59:47,Sudo Command,kali,Loacl,LOW,/usr/bin/journalctl --since '24 hours ago' --no-pager

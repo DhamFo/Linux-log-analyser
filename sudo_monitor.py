@@ -6,12 +6,14 @@ def monitor_sudo_activity():
 
 	print("\n===== SUDO ACTIVITY MONITORING =====\n")
 
+	failed_attempts = {}
+	security_events = []
+
 	try:
 		result = subprocess.run(["sudo", "journalctl", "--since", "24 hours ago" , "--no-pager"], capture_output=True , text=True, check=True)
 
 		logs = result.stdout.splitlines()
 		detected = 0
-		failed_attempts = {}
 
 		for log in logs:
 
@@ -20,6 +22,9 @@ def monitor_sudo_activity():
 			if not re.search(r"sudo\[\d+\]:", log):
 				continue
 
+			timestamp_match = re.search(r"^(\S+\s+\S+\s+\S+)", log)
+			timestamp = (timestamp_match.group(1)if timestamp_match else "Unknown")
+
 			# Detect failed sudo authentication
 
 			if "authentication failure" in log.lower() or "incorrect password" in log.lower():
@@ -27,9 +32,20 @@ def monitor_sudo_activity():
 				user = re.search(r"user=(\w+)",log)
 				username = user.group(1) if user else "Unknown"
 
+				security_events.append({
+
+					"Timestamp":timestamp,
+					"Event Type": "SUDO_FAILURE",
+					"Username": username,
+					"Source IP":"Loacl",
+					"Severity": "HIGH",
+					"Description":"Failed sudo authentication"
+				})
+
+				failed_attempts[username] = (failed_attempts.get(username, 0) + 1)
+
 				print("WARNING: Failed sudo authentication!")
 				print(f"User: {username}")
-				print(f"Log: {log}\n")
 
 				detected += 1
 
@@ -50,62 +66,94 @@ def monitor_sudo_activity():
 				suspicious_command = ["useradd", "usermod", "passwd", "visudo", "iptables", "systemctl disable", "systemctl stop", "chmod", "chown"]
 				command_lower = executed_command.lower()
 
+				matched_command = None
 				for suspicious in suspicious_command:
 
 					if suspicious in command_lower:
 
+						matched_command = suspicious
 
-						print("[HIGH ALERT] Sensitive administrative command detected!")
-						print(f"User: {username}")
-						print(f"Command: {executed_command}")
-						print(f"Category: {suspicious}")
-						print()
-						break
+				if matched_command:
+					print("[HIGH ALERT] Sensitive administrative command detected!")
+					Event_type = "Sensitive sudo command"
+					severity = "HIGH"
+
+				else:
+					Event_type = "Sudo Command"
+					severity = "LOW"
+
+				security_events.append({
+
+                                        "Timestamp":timestamp_event,
+                                        "Event Type":Event_type,
+                                        "Username": username,
+                                        "Source IP":"Loacl",
+                                        "Severity": severity,
+                                        "Description":executed_command
+                                })
 
 				print("SUDO COMMAND DETECTED")
 				print(f"User: {username}")
 				print(f"Command: {executed_command}")
-				print(f"Timestamp: {timestamp_event}")
-				print(f"Log: {log}\n")
 
 				detected +=1
 
-		recent_result = subprocess.run(["sudo", "journalctl", "--since", "5 minutes ago" , "--no-pager"], capture_output=True , text=True, check=True)
+		# ===== 5-MINUTE REPEATED FAILURE DETECTION =====
 
-		recent_log = recent_result.stdout.splitlines()
+		recent_result = subprocess.run(
+		    [
+			"sudo", "journalctl",
+			"--since", "5 minutes ago",
+			"--no-pager"
+		    ],
+		    capture_output=True,
+		    text=True,
+		    check=True
+		)
 
-		for log in recent_log:
+		recent_logs = recent_result.stdout.splitlines()
 
-			if "authentication failure" in log.lower() or "incorrect password" in log.lower():
+		recent_failures = {}
 
-				user = re.search(r"user=(\w+)",log)
-				username = user.group(1) if user else "Unknown"
-				failed_attempts[username] = (failed_attempts.get(username, 0) + 1)
+		for log in recent_logs:
 
-		print("\n===== REPEATED SUDO FAILURE DETECTION =====\n")
+		    if not re.search(r"sudo\[\d+\]:", log):
+		    	continue	
 
-		for username, count in failed_attempts.items():
+		    if ("authentication failure" in log.lower() or "incorrect password" in log.lower()):
+		    	user = re.search(r"user=(\w+)", log)
+		    	username = user.group(1) if user else "Unknown"
+		    	recent_failures[username] = (recent_failures.get(username, 0) + 1)
+		
+		print("===== REPEATED SUDO FAILURE DETECTION =====\n")
+
+		for username, count in recent_failures.items():
 
 			if count >= 3:
+				print(f"[HIGH ALERT] {username}: {count} failures")
 
-				print("[HIGH ALERT] Repeated sudo failures!")
-				print(f"User: {username}")
-				print(f"Failed attempts: {count}")
-				print("Time window: 5 minutes\n")
+				security_events.append({
 
-			else:
-
-				print(f"User: {username}")
-				print(f"Failed attempts: {count}")
-				print("No repeated failure alert.\n")
+                                        "Timestamp":"5-minute detection window",
+                                        "Event Type":"REAPEATED_SUDO_FAILURE",
+                                        "Username": username,
+                                        "Source IP":"Loacl",
+                                        "Severity": "HIGH",
+                                        "Description":f"{count} sudo authentication failures within 5 minutes"
+                                })
 
 		if detected == 0:
            		 print("No sudo activity detected.")
 
 		print(f"Total events detected: {detected}")
+
+		return security_events
+
 	except subprocess.CalledProcessError as e:
 		print(f"Error: {e}")
-
+		return []
 if __name__ == "__main__":
 
-	monitor_sudo_activity()
+	events  = monitor_sudo_activity()
+
+	print(f"\nCollected CSV events: {len(events)}")
