@@ -1,3 +1,3 @@
 Timestamp,Event Type,Username,Source IP,Severity,Description
-2026-12-23T01:43:25,SSH_FAILURE,kali,192.168.1.50,HIGH,Repeated login failures
-2026-12-23T01:43:25,SUDO_FAILURE,kali,LOCAL,HIGH,Failed sudo authentication
+2026-12-21 10:00:40-05:00,TIME_BASED_SSH_ALERT,Unknown,192.168.1.50,HIGH,5 failed login attempts within the detection window
+2026-12-21 10:05:40-05:00,TIME_BASED_SSH_ALERT,Unknown,192.168.1.50,HIGH,5 failed login attempts within the detection window

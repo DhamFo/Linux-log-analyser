@@ -1,7 +1,8 @@
 import re
-from datetime import datetime, timedelta
-from collections import Counter,defaultdict, deque
 import ipaddress
+from datetime import datetime, timedelta
+from csv_reporter import export_security_report
+from collections import Counter,defaultdict, deque
 
 log_file = "sample_logs/ssh_real.log"
 
@@ -33,12 +34,18 @@ with open(log_file, "r", errors = "replace") as f:
 		match_ip = re.search(r'\bfrom\s+(\S+)',line)
 
 		ip = None
+		username = "Unknown"
 
 		if match_ip:
 			try:
 				ip = str(ipaddress.ip_address(match_ip.group(1)))
 			except ValueError:
                         	pass
+
+		match_user = re.search(r'(?::Failed password for|Accepted password for|Failed publickey for|Accepted publickey for|Invalid user)\s+(\S+)', line, re.IGNORECASE)
+
+		if match_user:
+			username = match_user.group(1)
 
 		if re.search(r'Failed password|authentication failure|Failed publickey|Invalid user', line, re.IGNORECASE):
 			failed += 1
@@ -68,6 +75,7 @@ for ip, timestamps in failed_events.items():
 
 			alerts.append({
 				"ip":ip,
+				"username":username,
 				"attempts":len(window),
 				"first_attempt":window[0],
 				"last_attempt":current_time
@@ -92,6 +100,7 @@ for alert in alerts:
 		if timedelta(0) <= time_diff <= CORRELATION_WINDOW:
 			correlated_alerts.append({
                                 "ip":ip,
+                                "username": alert["username"],
                                 "failed_attempts":alert["attempts"],
                                 "first_failure":alert["first_attempt"],
                                 "last_failure":last_failed,
@@ -132,3 +141,42 @@ if correlated_alerts:
 
 else:
     print("No suspicious authentication correlation detected.")
+
+security_events = []
+
+
+# Export Time-based alerts
+
+for alert in alerts:
+
+	security_events.append({
+		"Timestamp": str(alert["last_attempt"]),
+        	"Event Type": "TIME_BASED_SSH_ALERT",
+        	"Username": alert["username"],
+        	"Source IP": alert["ip"],
+        	"Severity": "HIGH",
+        	"Description": (
+            		f'{alert["attempts"]} failed login attempts '
+            		f'within the detection window'
+        	)
+	})
+
+# Export authentication correlation alerts
+
+for alert in correlated_alerts:
+
+	security_events.append({
+		"Timestamp": str(alert["successful_login"]),
+        	"Event Type": "AUTHENTICATION_CORRELATED_ALERT",
+        	"Username": alert["username"],
+        	"Source IP": alert["ip"],
+        	"Severity": "CRITICAL",
+        	"Description": (
+            		f'{alert["failed_attempts"]} failed attempts '
+            		f'followed by successful login'
+        	)
+	})
+	
+# Generate CSV report
+
+export_security_report(security_events)
