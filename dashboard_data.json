@@ -1,0 +1,112 @@
+{
+    "summary": {
+        "total_events": 12,
+        "failed_login": 1,
+        "suspicious_ip": 1,
+        "sudo_events": 11
+    },
+    "events": [
+        {
+            "Timestamp": "2026-12-23 12:00:40",
+            "Event Type": "TIME_BASED_SSH_ALERT",
+            "Username": "kali",
+            "Source IP": "192.168.1.70",
+            "Severity": "HIGH",
+            "Description": "5 failed login attempts within the detection window"
+        },
+        {
+            "Timestamp": "Dec 22 09:49:38",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:49:48",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "Unknown",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:49:57",
+            "Event Type": "Sudo Command",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "LOW",
+            "Description": "/usr/bin/whoami"
+        },
+        {
+            "Timestamp": "Dec 22 09:55:17",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:55:26",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "Unknown",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:55:36",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:56:01",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 09:56:11",
+            "Event Type": "SUDO_FAILURE",
+            "Username": "Unknown",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "Failed sudo authentication"
+        },
+        {
+            "Timestamp": "Dec 22 10:10:37",
+            "Event Type": "Sensitive sudo command",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "/usr/bin/passwd --status kali"
+        },
+        {
+            "Timestamp": "Dec 22 10:10:55",
+            "Event Type": "Sensitive sudo command",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "/usr/sbin/iptables -L"
+        },
+        {
+            "Timestamp": "Dec 22 10:11:28",
+            "Event Type": "Sensitive sudo command",
+            "Username": "kali",
+            "Source IP": "LOCAL",
+            "Severity": "HIGH",
+            "Description": "/usr/sbin/visudo -c"
+        }
+    ],
+    "event_types": {
+        "time_based_ssh_alert": 1,
+        "sudo_failure": 7,
+        "sudo command": 1,
+        "sensitive sudo command": 3
+    }
+}
