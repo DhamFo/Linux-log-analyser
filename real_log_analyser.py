@@ -158,7 +158,51 @@ for event in failed_records:
 				"count": len(window),
 				"timestamp":current_time
 			})
-			
+		
+# ===== FEATURE 8: SSH ATTACK PATTERN ANALYSIS =====
+
+pattern_alerts = []
+ 
+PATTERN_WINDOW = timedelta(minutes=5)
+MIN_ATTACKS = 10
+MIN_INTERVALS = 3
+ 
+ip_attack_history = defaultdict(list)	
+ 
+# Group failed attempts by IP
+ 
+for event in failed_records:
+	ip_attack_history[event["ip"]].append(event["timestamp"])
+ 	
+for ip, timestamps in ip_attack_history.items():
+
+	timestamps.sort()
+
+	interval_counts = Counter()
+
+	for timestamp in timestamps:
+		
+		interval_minute = int(PATTERN_WINDOW.total_seconds() // 60)
+		interval_start = timestamp.replace(minute=(timestamp.minute // interval_minute)*interval_minute, second=0, microsecond=0)
+		
+		interval_counts[interval_start] += 1
+		
+	total_attempts = len(timestamps)
+	active_intervals = len(interval_counts)
+
+	attack_duration = timestamps[-1] - timestamps[0]
+
+	if(total_attempts >= MIN_ATTACKS and active_intervals >= MIN_INTERVALS and attack_duration >= timedelta(minutes=10)):
+
+		pattern_alerts.append({
+	    		"ip": ip,
+	    		"attempts": total_attempts,
+	    		"intervals": active_intervals,
+	    		"duration": attack_duration,
+	    		"first_seen": timestamps[0],
+	    		"last_seen": timestamps[-1],
+	    		"peak_interval": max(interval_counts.values())
+		})
 			
 correlated_alerts = []
 
@@ -200,7 +244,28 @@ if advanced_alerts:
 
 else:
     print("No advanced brute-force activity detected.")
-			
+
+	
+print("\n===== SSH ATTACK PATTERN ANALYSIS =====")
+
+if pattern_alerts:
+
+    for alert in pattern_alerts:
+
+        print("\nWARNING: Persistent SSH attack pattern detected!")
+
+        print("Source IP:", alert["ip"])
+        print("Total Failed Attempts:", alert["attempts"])
+        print("Active Intervals:", alert["intervals"])
+        print("Attack Duration:", alert["duration"])
+        print("First Seen:", alert["first_seen"])
+        print("Last Seen:", alert["last_seen"])
+        print("Peak Attempts in 5 Minutes:", alert["peak_interval"])
+
+else:
+    print("No persistent SSH attack patterns detected.")
+
+	
 print("\n===== TIME-BASED SECURITY ALERTS =====")
 
 if alerts:
@@ -237,6 +302,22 @@ else:
 
 security_events = []
 
+# Export Feature 8 attack pattern alerts
+
+for alert in pattern_alerts:
+
+    security_events.append({
+        "Timestamp": str(alert["last_seen"]),
+        "Event Type": "SSH_PERSISTENT_ATTACK_PATTERN",
+        "Username": "Multiple/Unknown",
+        "Source IP": alert["ip"],
+        "Severity": "HIGH",
+        "Description": (
+            f'{alert["attempts"]} failed SSH attempts across '
+            f'{alert["intervals"]} five-minute intervals. '
+            f'Attack duration: {alert["duration"]}'
+        )
+    })
 
 # Export Time-based alerts
 

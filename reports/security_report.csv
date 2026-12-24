@@ -1,5 +1,3 @@
 Timestamp,Event Type,Username,Source IP,Severity,Description
+2026-12-24 10:14:01,SSH_PERSISTENT_ATTACK_PATTERN,Multiple/Unknown,203.0.113.50,HIGH,12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00
 2026-12-23 12:00:40,TIME_BASED_SSH_ALERT,kali,192.168.1.70,HIGH,5 failed login attempts within the detection window
-2026-12-24 23:50:03,DISTRIBUTED_BRUTE_FORCE,root,"192.0.2.10,192.0.2.11,192.0.2.12",HIGH,3 failed SSH attempts detected within 60 seconds
-2026-12-24 23:50:04,DISTRIBUTED_BRUTE_FORCE,root,"192.0.2.10,192.0.2.11,192.0.2.12,198.51.100.20",HIGH,4 failed SSH attempts detected within 60 seconds
-2026-12-24 23:50:06,MULTIPLE_USER_ATTACK,"admin,kali,root",198.51.100.20,HIGH,3 failed SSH attempts detected within 60 seconds

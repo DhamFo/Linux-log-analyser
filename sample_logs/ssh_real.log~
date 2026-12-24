@@ -1,0 +1,6 @@
+2026-12-23T12:00:01 kali sshd[3001]: Failed password for kali from 192.168.1.70 port 5001 ssh2
+2026-12-23T12:00:10 kali sshd[3002]: Failed password for kali from 192.168.1.70 port 5002 ssh2
+2026-12-23T12:00:20 kali sshd[3003]: Failed password for kali from 192.168.1.70 port 5003 ssh2
+2026-12-23T12:00:30 kali sshd[3004]: Failed password for kali from 192.168.1.70 port 5004 ssh2
+2026-12-23T12:00:40 kali sshd[3005]: Failed password for kali from 192.168.1.70 port 5005 ssh2
+2026-12-23T12:01:00 root sshd[3006]: Accepted password for root from 192.168.1.70 port 5006 ssh2
