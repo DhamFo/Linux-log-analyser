@@ -66,3 +66,81 @@ footer {
 canvas {
     max-height: 300px;
 }
+
+
+.alert-controls {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.alert-controls input,
+.alert-controls select {
+    padding: 12px;
+    background: #101827;
+    color: white;
+    border: 1px solid #34445c;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.alert-controls input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.alert-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.alert-table th,
+.alert-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #34445c;
+    font-size: 14px;
+}
+
+.alert-table th {
+    color: #38bdf8;
+    background: #172438;
+}
+
+.alert-table tr:hover {
+    background: #26374d;
+}
+
+.severity {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.severity.high {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+.severity.medium {
+    background: #78350f;
+    color: #fcd34d;
+}
+
+.severity.low {
+    background: #14532d;
+    color: #86efac;
+}
+
+.severity.unknown {
+    background: #374151;
+    color: #d1d5db;
+}

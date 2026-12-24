@@ -4,7 +4,7 @@ fetch("../dashboard_data.json")
             		throw new Error("Could not load dashboard JSON");
         	}
         	return response.json();
-    })
+    	})
 	
 	.then(data => {
 		
@@ -39,15 +39,107 @@ fetch("../dashboard_data.json")
 		});
 		
 		const alerts = document.getElementById("alerts")
-		alerts.innerHTML = ""
+		alerts.innerHTML = `
+			<div class=alert-controls>
+				<input type="text" id="alert-search" placeholder="Search security events..."/>
+			
+				<select id="severity-filter">
+				    <option value="all">All Severities</option>
+				    <option value="high">HIGH</option>
+				    <option value="medium">MEDIUM</option>
+				    <option value="low">LOW</option>
+				</select>
+			</div>
+
+			<div class="table-container">
+				<table class="alert-table">
+				    <thead>
+					<tr>
+					    <th>Timestamp</th>
+					    <th>Event Type</th>
+					    <th>Source IP</th>
+					    <th>Severity</th>
+					    <th>Description</th>
+					</tr>
+				    </thead>
+				    <tbody id="alert-table-body"></tbody>
+				</table>
+			</div>
+		`;
 		
-		data.events.forEach(event => {
-				const item = document.createElement("p")
+		const searchInput = document.getElementById("alert-search");
+		const severityFilter = document.getElementById("severity-filter");
+		const tableBody = document.getElementById("alert-table-body");
+		
+		function displayAlerts(){
+		
+			const searchValue = searchInput.value.toLowerCase();
+			const selectedSeverity = severityFilter.value;
+			
+			const filterdEvents = data.events.filter(event => {
+			
+				const severity = (event.Severity || "").toLowerCase();
 				
-				item.textContent = `${event.Timestamp} | ${event["Event Type"]} | ${event.Severity}`
-				
-				alerts.appendChild(item);
-		})
+				const matchesSeverity = (
+				selectedSeverity === "all" || severity === selectedSeverity);
+
+				const matchesSearch = Object.values(event).some(value =>
+				    String(value).toLowerCase().includes(searchValue)
+				);
+
+				return matchesSeverity && matchesSearch;
+			});
+			
+			tableBody.innerHTML = "";
+			
+			filterdEvents.forEach(event => {
+			
+				const row = document.createElement("tr");
+
+				const values = [
+				    event.Timestamp,
+				    event["Event Type"],
+				    event["Source IP"],
+				    event.Severity,
+				    event.Description
+				];
+
+				values.forEach((value, index) => {
+					const cell = document.createElement("td");
+
+				    	if (index === 3) {
+						const badge = document.createElement("span");
+						const severity = String(value || "UNKNOWN").toLowerCase();
+
+						badge.className = "severity " + severity;
+						badge.textContent = value || "UNKNOWN";
+
+						cell.appendChild(badge);
+				    	} else {
+						cell.textContent = value || "-";
+				    	}
+
+					row.appendChild(cell);
+				})
+        			tableBody.appendChild(row);
+			})
+			
+			
+			if (filterdEvents.length === 0) {
+				const row = document.createElement("tr");
+				const cell = document.createElement("td");
+
+				cell.colSpan = 5;
+				cell.textContent = "No matching security alerts found.";
+
+				row.appendChild(cell);
+				tableBody.appendChild(row);
+			}
+		}
+		searchInput.addEventListener("input", displayAlerts);
+		severityFilter.addEventListener("change", displayAlerts);
+
+		displayAlerts();
 	})
 	.catch(error => {
 		console.error("Dashboard loading error:", error)
