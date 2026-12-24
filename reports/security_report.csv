@@ -1,13 +1,5 @@
 Timestamp,Event Type,Username,Source IP,Severity,Description
 2026-12-23 12:00:40,TIME_BASED_SSH_ALERT,kali,192.168.1.70,HIGH,5 failed login attempts within the detection window
-Dec 22 09:49:38,SUDO_FAILURE,kali,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:49:48,SUDO_FAILURE,Unknown,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:49:57,Sudo Command,kali,LOCAL,LOW,/usr/bin/whoami
-Dec 22 09:55:17,SUDO_FAILURE,kali,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:55:26,SUDO_FAILURE,Unknown,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:55:36,SUDO_FAILURE,kali,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:56:01,SUDO_FAILURE,kali,LOCAL,HIGH,Failed sudo authentication
-Dec 22 09:56:11,SUDO_FAILURE,Unknown,LOCAL,HIGH,Failed sudo authentication
-Dec 22 10:10:37,Sensitive sudo command,kali,LOCAL,HIGH,/usr/bin/passwd --status kali
-Dec 22 10:10:55,Sensitive sudo command,kali,LOCAL,HIGH,/usr/sbin/iptables -L
-Dec 22 10:11:28,Sensitive sudo command,kali,LOCAL,HIGH,/usr/sbin/visudo -c
+2026-12-24 23:50:03,DISTRIBUTED_BRUTE_FORCE,root,"192.0.2.10,192.0.2.11,192.0.2.12",HIGH,3 failed SSH attempts detected within 60 seconds
+2026-12-24 23:50:04,DISTRIBUTED_BRUTE_FORCE,root,"192.0.2.10,192.0.2.11,192.0.2.12,198.51.100.20",HIGH,4 failed SSH attempts detected within 60 seconds
+2026-12-24 23:50:06,MULTIPLE_USER_ATTACK,"admin,kali,root",198.51.100.20,HIGH,3 failed SSH attempts detected within 60 seconds

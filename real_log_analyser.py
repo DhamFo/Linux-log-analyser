@@ -21,6 +21,7 @@ CORRELATION_WINDOW = timedelta(minutes=5)
 THRESHOLD = 5
 
 alerts = []
+failed_records = []
 
 with open(log_file, "r", errors = "replace") as f:
 	for line in f:
@@ -53,6 +54,12 @@ with open(log_file, "r", errors = "replace") as f:
 			if ip:
 				failed_ips[ip] +=1
 				failed_events[(ip, username)].append(timestamp)
+				
+				failed_records.append({
+					"ip": ip,
+					"username":username,
+					"timestamp":timestamp
+				})
 
 		elif re.search(r'Accepted password|Accepted publickey',line, re.IGNORECASE): 
 			successful += 1
@@ -82,6 +89,77 @@ for (ip, username), timestamps in failed_events.items():
 			})
 
 
+#---Advanced Brute-Force Detection---
+
+advanced_alerts = []
+
+ADVANCED_WINDOW = timedelta(seconds=60)
+
+failed_records.sort(key=lambda x: x["timestamp"])
+
+# Detect multiple attacking IP addresses
+
+global_window = deque()
+reported_distributed = set()
+
+for event in failed_records:
+
+	current_time = event["timestamp"]
+
+	global_window.append(event)
+	
+	while global_window and current_time - global_window[0]["timestamp"] > ADVANCED_WINDOW:
+		global_window.popleft()
+
+	unique_ips = set(item["ip"] for item in global_window)
+	
+	if len(unique_ips) >= 3:
+		signature = frozenset(unique_ips) 
+
+		if signature not in reported_distributed:
+			reported_distributed.add(signature)
+			
+			advanced_alerts.append({
+				"type":"DISTRIBUTED_BRUTE_FORCE",			
+				"ip": ",".join(sorted(unique_ips)),
+				"username":",".join(sorted(set(item["username"] for item in global_window))),
+				"count":len(global_window),
+				"timestamp":current_time
+			})
+
+# Detect one IP attacking multiple usernames
+
+ip_windows = defaultdict(deque)
+reported_usernames = set()
+
+for event in failed_records:
+
+	ip = event["ip"]
+	current_time = event["timestamp"]
+
+	window = ip_windows[ip]
+	window.append(event)
+	
+	while window and current_time - window[0]["timestamp"] > ADVANCED_WINDOW:
+		window.popleft()
+		
+	unique_users = set(item["username"] for item in window) 
+
+	if len(unique_users) >= 3:
+		signature = (ip, frozenset(unique_users))
+		
+		if signature not in reported_usernames:
+			reported_usernames.add(signature)
+			
+			advanced_alerts.append({
+				"type": "MULTIPLE_USER_ATTACK",
+				"ip":ip,
+				"username":",".join(sorted(unique_users)),
+				"count": len(window),
+				"timestamp":current_time
+			})
+			
+			
 correlated_alerts = []
 
 for alert in alerts:
@@ -105,6 +183,24 @@ for alert in alerts:
 			})
 
 			break
+			
+print("\n===== ADVANCED BRUTE-FORCE DETECTION =====")
+
+if advanced_alerts:
+
+    for alert in advanced_alerts:
+
+        print("\nWARNING: Advanced SSH attack detected!")
+
+        print("Attack Type:", alert["type"])
+        print("Source IP(s):", alert["ip"])
+        print("Target Usernames:", alert["username"])
+        print("Failed Attempts:", alert["count"])
+        print("Detection Time:", alert["timestamp"])
+
+else:
+    print("No advanced brute-force activity detected.")
+			
 print("\n===== TIME-BASED SECURITY ALERTS =====")
 
 if alerts:
@@ -157,6 +253,22 @@ for alert in alerts:
             		f'within the detection window'
         	)
 	})
+	
+# Export Feature 7 advanced brute-force alerts
+
+for alert in advanced_alerts:
+
+    security_events.append({
+        "Timestamp": str(alert["timestamp"]),
+        "Event Type": alert["type"],
+        "Username": alert["username"],
+        "Source IP": alert["ip"],
+        "Severity": "HIGH",
+        "Description": (
+            f'{alert["count"]} failed SSH attempts '
+            f'detected within 60 seconds'
+        )
+    })
 
 # Export authentication correlation alerts
 
