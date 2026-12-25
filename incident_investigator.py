@@ -148,6 +148,7 @@ def investigate_incidents(security_events):
 		
 		incidents.append(incident)
 		
+	add_investigation_assessment(incidents)
 	return incidents
 	
 def display_incident_report(incidents):
@@ -196,6 +197,18 @@ def display_incident_report(incidents):
 
 	print("--------------------------------------------")
 	
+	print("\n========== INVESTIGATION FINDINGS ==========")
+
+	print("\nConclusion:")
+	print(incident["Conclusion"])
+
+	print("\nRecommended Analyst Actions:")
+
+	for action in incident["Recommended Actions"]:
+	    print("[ ]", action)
+
+	print("\nIncident Status:", incident["Status"])
+	
 	
 def export_incident_reports(incidents):
 	
@@ -225,8 +238,11 @@ def export_incident_reports(incidents):
 				}
 				for event in incident["Timeline"]		
 			
-			]
-		
+			],
+			"Conclusion": incident["Conclusion"],
+			"Recommended Actions": incident["Recommended Actions"],
+			"Status": incident["Status"],
+			"Evidence": incident["Evidence"],
 		}
 		
 		with open(filename, "w", encoding="utf-8") as file:
@@ -234,3 +250,99 @@ def export_incident_reports(incidents):
 
 		print(f"Incident report saved: {filename}")
 
+
+
+def add_investigation_assessment(incidents):
+
+	for incident in incidents:
+
+		events = incident["Timeline"]
+
+		event_types = [
+		    event.get("Event Type", "").upper()
+		    for event in events
+		]
+
+		evidence = []
+
+		for event in events:
+
+			evidence.append({
+				"Timestamp": event.get("Timestamp", "Unknown"),
+				"Event": event.get("Event Type", "UNKNOWN"),
+				"Description": event.get("Description", "")
+			})
+
+			# Investigation conclusion
+
+		if "AUTHENTICATION_CORRELATED_ALERT" in event_types:
+
+			conclusion = (
+				"Repeated authentication failures followed by "
+				"successful login. Possible account compromise. "
+				"Further investigation is required."
+			)
+
+			actions = [
+				"Verify whether the successful login was legitimate.",
+				"Review the affected account's activity.",
+				"Check for suspicious commands after login.",
+				"Consider resetting credentials if compromise is confirmed."
+			]
+
+		elif any("BRUTE_FORCE" in e for e in event_types):
+
+			conclusion = (
+				"Multiple SSH authentication failures indicate "
+				"possible brute-force activity."
+			)
+
+			actions = [
+				"Investigate the source IP reputation.",
+				"Review SSH authentication logs.",
+				"Check whether any login attempts succeeded.",
+				"Consider blocking the source IP if malicious activity is confirmed."
+			]
+
+		elif "THREAT_INTELLIGENCE_MATCH" in event_types:
+
+			conclusion = (
+				"Threat intelligence identified a suspicious or malicious "
+				"IP address. Additional investigation is required."
+			)
+
+			actions = [
+				"Verify the threat intelligence findings.",
+				"Review all activity associated with the IP.",
+				"Check for successful authentication.",
+				"Determine whether the IP interacted with critical services."
+			]
+
+		elif any(
+		"SUDO" in e or "SENSITIVE" in e
+		for e in event_types
+		):
+
+			conclusion = (
+				"Suspicious sudo activity was detected. "
+				"Review administrative actions for unauthorized changes."
+			)
+
+			actions = ["Verify whether the administrative action was authorized.","Review the executed commands.","Inspect affected system accounts and configurations.","Check for additional privilege escalation activity."
+]
+
+		else:
+
+			conclusion = (
+				"Security events were detected. "
+				"Further manual investigation is recommended."
+    			)
+
+			actions = ["Review the collected security events.","Verify affected usernames and source IP addresses.","Correlate with additional system logs."]
+
+		incident["Evidence"] = evidence
+		incident["Conclusion"] = conclusion
+		incident["Recommended Actions"] = actions
+		incident["Status"] = "OPEN"
+
+	return incidents
