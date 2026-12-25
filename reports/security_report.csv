@@ -1,3 +1,5 @@
 Timestamp,Event Type,Username,Source IP,Severity,Description
 2026-12-24 10:14:01,SSH_PERSISTENT_ATTACK_PATTERN,Multiple/Unknown,203.0.113.50,HIGH,12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00
 2026-12-23 12:00:40,TIME_BASED_SSH_ALERT,kali,192.168.1.70,HIGH,5 failed login attempts within the detection window
+Dec 25 00:00:23,Sudo Command,kali,LOCAL,LOW,/usr/bin/apt update
+Dec 25 00:01:19,Sudo Command,kali,LOCAL,LOW,/usr/bin/apt install python3-venv -y

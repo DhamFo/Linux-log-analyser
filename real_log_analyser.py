@@ -3,6 +3,7 @@ import ipaddress
 from datetime import datetime, timedelta
 from sudo_monitor import monitor_sudo_activity
 from csv_reporter import export_security_report
+from threat_intel import check_ip_reputation	
 from collections import Counter,defaultdict, deque
 
 log_file = "sample_logs/ssh_real.log"
@@ -376,6 +377,64 @@ sudo_events = monitor_sudo_activity()
 # Combine SSH and SUDO events
 
 security_events.extend(sudo_events)
+
+# ===== FEATURE 9: THREAT INTELLIGENCE =====
+
+print("\n===== THREAT INTELLIGENCE ANALYSIS =====")
+
+suspicious_ips = set()
+
+for alert_groups in [alerts, advanced_alerts, pattern_alerts, correlated_alerts]:
+	for alert in alert_groups:
+		
+		raw_ips = alert.get("ip", "")
+		
+		for ip in raw_ips.split(","):
+			ip = ip.strip()
+
+			if ip:
+				suspicious_ips.add(ip)
+
+threat_events = []
+
+for ip in suspicious_ips:
+
+	result = check_ip_reputation(ip)
+	
+	print("\nIP Address:", result["ip"])
+	print("Threat Status:", result["status"])
+	print("Abuse Score:", result["score"])
+	print("Total Reports:", result["reports"])
+
+	if result["status"] == "MALICIOUS":
+		severity = "CRITICAL"
+
+	elif result["status"] == "SUSPICIOUS":
+		severity = "HIGH"
+
+	elif result["status"] == "LOW_RISK":
+		severity = "INFO"
+
+	else:
+		continue
+
+	threat_events.append({
+		"timestamp":str(datetime.now()),
+		"Event Type": "THREAT_INTELLIGENCE_MATCH",
+		"Username":"UNKNOWN",
+		"Source ip":ip,
+		"Severity":severity,
+		"Description": (
+			f'AbuseIPDB status: {result["status"]}; '
+			f'Score: {result["score"]}; '
+			f'Reports: {result["reports"]}'
+		)
+	})
+	
+security_events.extend(threat_events)
+
+print("\nThreat intelligence checks completed:", len(suspicious_ips))
+print("Threat intelligence events:", len(threat_events))
 
 # Generate CSV report
 

@@ -97,6 +97,71 @@ Provides a browser-based interface to visualize detected security events.
 - `script.js` – Dashboard functionality.
 - `app.py` – Python dashboard data generator.
 
+### 7. Advanced SSH Brute-Force Detection
+
+Detects advanced SSH brute-force attack patterns.
+
+- **Distributed Brute-Force Detection**
+
+- 	Identifies multiple IP addresses attempting SSH logins within a 60-second window.
+
+- 	Detects coordinated login attempts from multiple sources.
+
+- **Multiple Username Attack Detection**
+
+-	Identifies a single IP address attempting authentication against multiple usernames.
+
+-	Detects potential username enumeration and brute-force behaviour.
+
+### 8. SSH Attack Pattern Analysis
+
+- Analyses SSH authentication failures over extended periods.
+- Groups failed login attempts by source IP address.
+- Identifies persistent SSH attack behaviour.
+- Tracks attack duration and active five-minute intervals.
+- Calculates total failed attempts and peak activity.
+- Generates alerts for suspicious long-term SSH attack patterns.
+- Assigns HIGH severity to detected persistent attack patterns.
+
+### 9. Threat Intelligence Integration
+
+- Integrates with the AbuseIPDB threat intelligence API.
+- Checks suspicious public IP addresses against external threat intelligence data.
+- Validates IP addresses before performing reputation checks.
+- Filters private and non-global IP addresses.
+- Retrieves abuse confidence scores and total reported incidents.
+- Classifies IP addresses into three categories:
+  - LOW_RISK
+  - SUSPICIOUS
+  - MALICIOUS
+- Handles API errors, invalid IP addresses and missing API keys.
+- Integrates threat intelligence results into the consolidated CSV security report.
+- Assigns severity levels based on abuse confidence scores.
+
+**Threat Intelligence Classification:**
+
+| Abuse Confidence Score | Classification | Severity |
+|---|---|---|
+| 0–24 | LOW_RISK | INFO |
+| 25–74 | SUSPICIOUS | HIGH |
+| 75–100 | MALICIOUS | CRITICAL |
+
+**Requirements:**
+
+- Python 3
+- Requests library
+- AbuseIPDB API key
+
+**API Key Configuration:**
+
+Set the API key as an environment variable before running the analyser:
+
+```bash
+export ABUSEIPDB_API_KEY="YOUR_API_KEY"
+```
+
+The API key is stored outside the source code and should never be committed to GitHub.
+
 ## Technologies Used
 
 - Python 3
