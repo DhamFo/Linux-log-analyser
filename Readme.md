@@ -162,6 +162,35 @@ export ABUSEIPDB_API_KEY="YOUR_API_KEY"
 
 The API key is stored outside the source code and should never be committed to GitHub.
 
+### 10. SSH Attack Pattern Analysis
+
+- Analyses SSH authentication failures over extended periods.
+- Identifies persistent SSH attack behaviour.
+- Groups failed login attempts by source IP.
+- Tracks the number of failed attempts across multiple five-minute intervals.
+- Calculates attack duration, first seen, last seen and peak attempts.
+- Generates HIGH severity alerts for suspicious persistent SSH activity.
+
+### 11. Incident Investigation & Timeline
+
+- Automatically groups related security events into incidents.
+- Generates unique incident IDs (e.g., INC-001).
+- Groups events based on source IP and a 30-minute inactivity window.
+- Organises security events chronologically.
+- Classifies incidents based on detected attack patterns.
+- Determines the highest severity associated with each incident.
+- Generates an investigation summary containing:
+  - Incident ID
+  - Incident type
+  - Source IP
+  - Severity level
+  - Total security events
+  - First seen and last seen timestamps
+  - Event type statistics
+- Displays an incident timeline with timestamps, event types and descriptions.
+
+**Objective:** Help SOC analysts investigate suspicious activities, understand event sequences and reconstruct potential security incidents from collected security alerts.
+
 ## Technologies Used
 
 - Python 3

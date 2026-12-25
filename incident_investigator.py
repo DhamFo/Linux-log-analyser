@@ -1,0 +1,195 @@
+from datetime import datetime, timedelta
+from collections import Counter
+import ipaddress
+
+INCIDENT_GAP = timedelta(minutes=30)
+
+SEVERITY_ORDER = {
+    "INFO": 1,
+    "LOW": 2,
+    "MEDIUM": 3,
+    "HIGH": 4,
+    "CRITICAL": 5
+}
+
+def parse_timestamp(value):
+
+	if not value or value == "Unknown":
+		return None
+
+	try:
+		return datetime.fromisoformat(str(value))
+	except ValueError:
+		pass
+
+	try:
+		return datetime.strptime(f"{datetime.now().year} {value}","%Y %b %d %H:%M:%S")
+	except ValueError:
+		return None
+
+
+def classify_incidents(event):
+
+	event_types = [item.get("Event Type", "").upper() for item in event]
+
+	if "THREAT_INTELLIGENCE_MATCH" in event_types:
+		return "Threat Intelligence Incident"
+
+	if "AUTHENTICATION_CORRELATED_ALERT" in event_types:
+		return "Possible SSH Account Compromise"
+
+	if any("BRUTE_FORCE" in e for e in event_types):
+		return "SSH Brute Force Attack"
+
+	if "SSH_PERSISTENT_ATTACK_PATTERN" in event_types:
+		return "Persistent SSH Attack"
+
+	if any("SUDO" in e or "SENSITIVE" in e for e in event_types):
+		return "Suspicious Sudo Activity"
+
+	if any("SSH" in e for e in event_types):
+		return "SSH Security Incident"
+
+	return "General Security Incident"
+
+
+def investigate_incidents(security_events):
+
+	valid_events = []
+
+	for event in security_events:
+
+		# Normalize field names from existing features
+		normalized = dict(event)
+
+		if "Source IP" not in normalized:
+			normalized["Source IP"] = normalized.get(
+			"Source ip", "UNKNOWN"
+			)
+
+		if "Timestamp" not in normalized:
+			normalized["Timestamp"] = normalized.get(
+				"timestamp", "Unknown"
+			)
+
+		normalized["Source IP"] = str(
+			normalized.get("Source IP") or "UNKNOWN"
+		)
+
+		normalized["_datetime"] = parse_timestamp(
+			normalized.get("Timestamp")
+		)
+
+		valid_events.append(normalized)
+
+	valid_events.sort(key=lambda e:(e["_datetime"] is None, e["_datetime"] or datetime.max))        	
+        	
+	groups = []
+        	
+	for event in valid_events:
+        
+		source_ip = event["Source IP"]
+		event_time = event["_datetime"]
+        	
+		matching_group = None
+        	
+		for group in reversed(groups):
+        	
+			if group["source_ip"] != source_ip:
+				continue
+        			
+			last_time = group["last_time"]
+        		
+			if(event_time is None or last_time is None or event_time - last_time <= INCIDENT_GAP):
+				matching_group = group
+				break
+			if event_time and last_time:
+				break
+        	
+		if matching_group is None:
+			matching_group = {
+				"source_ip":source_ip,
+				"events": [],
+				"last_time":event_time
+			}
+        	
+			groups.append(matching_group)
+        	
+		matching_group["events"].append(event)
+		
+		if event_time:
+			matching_group["last_time"] = event_time
+			
+	incidents = []
+	
+	for index, group in enumerate(groups, start=1):
+	
+		events = group["events"]
+		
+		event_types = Counter(e.get("Event Type", "UNKNOWN") for e in events)
+		
+		highest_severity = max((e.get("Severity") for e in events), key=lambda s:SEVERITY_ORDER.get(s,0))
+		
+		timestamps = [ e["_datetime"] for e in events if e["_datetime"] is not None]
+		
+		incident = {
+			"Incident ID":f"INC-{index:03d}",
+			"Incident Type":classify_incidents(events),
+			"Source IP":group["source_ip"],
+			"Severity":highest_severity,
+			"Total Events":len(events),
+			"First Seen":min(timestamps) if timestamps else None,
+			"Last Seen":max(timestamps) if timestamps else None,
+			"Event Counts":event_types,
+			"Timeline":events
+		}
+		
+		incidents.append(incident)
+		
+	return incidents
+	
+def display_incident_report(incidents):
+
+	print("\n========== INCIDENT INVESTIGATION ==========")
+
+	if not incidents:
+		print("No incidents available for investigation.")
+		return
+
+	for incident in incidents:
+
+		print("\n--------------------------------------------")
+		print("Incident ID:", incident["Incident ID"])
+		print("Incident Type:", incident["Incident Type"])
+		print("Severity:", incident["Severity"])
+		print("Source IP:", incident["Source IP"])
+		print("Total Events:", incident["Total Events"])
+
+		print("\n========== INCIDENT TIMELINE ==========")
+
+		for event in incident["Timeline"]:
+
+			timestamp = event["_datetime"]
+
+			if timestamp:
+				time_display = timestamp.strftime(
+				"%Y-%m-%d %H:%M:%S"
+				)
+			else:
+				time_display = event.get("Timestamp", "Unknown")
+
+			print(
+				f"{time_display} | "
+				f'{event.get("Event Type", "UNKNOWN")} | '
+				f'{event.get("Description", "No description")}'
+			)
+
+	print("\n========== INVESTIGATION SUMMARY ==========")
+
+	for event_type, count in incident["Event Counts"].items():
+		print(f"{event_type}: {count}")
+
+	print("\nFirst Seen:", incident["First Seen"] or "Unknown")
+	print("Last Seen:", incident["Last Seen"] or "Unknown")
+
+	print("--------------------------------------------")

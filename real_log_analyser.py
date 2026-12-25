@@ -1,10 +1,11 @@
 import re
 import ipaddress
 from datetime import datetime, timedelta
+from threat_intel import check_ip_reputation
 from sudo_monitor import monitor_sudo_activity
-from csv_reporter import export_security_report
-from threat_intel import check_ip_reputation	
+from csv_reporter import export_security_report	
 from collections import Counter,defaultdict, deque
+from incident_investigator import investigate_incidents, display_incident_report
 
 log_file = "sample_logs/ssh_real.log"
 
@@ -419,10 +420,10 @@ for ip in suspicious_ips:
 		continue
 
 	threat_events.append({
-		"timestamp":str(datetime.now()),
+		"Timestamp":str(datetime.now()),
 		"Event Type": "THREAT_INTELLIGENCE_MATCH",
 		"Username":"UNKNOWN",
-		"Source ip":ip,
+		"Source IP":ip,
 		"Severity":severity,
 		"Description": (
 			f'AbuseIPDB status: {result["status"]}; '
@@ -435,6 +436,12 @@ security_events.extend(threat_events)
 
 print("\nThreat intelligence checks completed:", len(suspicious_ips))
 print("Threat intelligence events:", len(threat_events))
+
+print("\nStarting Incident Investigation...")
+
+incidents = investigate_incidents(security_events)
+
+display_incident_report(incidents)
 
 # Generate CSV report
 
