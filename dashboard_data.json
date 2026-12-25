@@ -1,112 +1,78 @@
 {
     "summary": {
-        "total_events": 12,
-        "failed_login": 1,
-        "suspicious_ip": 1,
-        "sudo_events": 11
+        "total_events": 4,
+        "failed_login": 2,
+        "suspicious_ip": 2,
+        "sudo_events": 2,
+        "mitre_mapped_events": 1
     },
     "events": [
+        {
+            "Timestamp": "2026-12-24 10:14:01",
+            "Event Type": "SSH_PERSISTENT_ATTACK_PATTERN",
+            "Username": "Multiple/Unknown",
+            "Source IP": "203.0.113.50",
+            "Severity": "HIGH",
+            "Description": "12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00",
+            "MITRE Tactic": "Unmapped",
+            "MITRE Technique": "Not classified",
+            "MITRE Technique ID": "N/A",
+            "MITRE Sub-technique": "N/A",
+            "MITRE Sub-technique ID": "N/A"
+        },
         {
             "Timestamp": "2026-12-23 12:00:40",
             "Event Type": "TIME_BASED_SSH_ALERT",
             "Username": "kali",
             "Source IP": "192.168.1.70",
             "Severity": "HIGH",
-            "Description": "5 failed login attempts within the detection window"
+            "Description": "5 failed login attempts within the detection window",
+            "MITRE Tactic": "Credential Access",
+            "MITRE Technique": "Brute Force",
+            "MITRE Technique ID": "T1110",
+            "MITRE Sub-technique": "Password guessing",
+            "MITRE Sub-technique ID": "T1110.001"
         },
         {
-            "Timestamp": "Dec 22 09:49:38",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:49:48",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "Unknown",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:49:57",
+            "Timestamp": "Dec 25 00:00:23",
             "Event Type": "Sudo Command",
             "Username": "kali",
             "Source IP": "LOCAL",
             "Severity": "LOW",
-            "Description": "/usr/bin/whoami"
+            "Description": "/usr/bin/apt update",
+            "MITRE Tactic": "Unmapped",
+            "MITRE Technique": "Not classified",
+            "MITRE Technique ID": "N/A",
+            "MITRE Sub-technique": "N/A",
+            "MITRE Sub-technique ID": "N/A"
         },
         {
-            "Timestamp": "Dec 22 09:55:17",
-            "Event Type": "SUDO_FAILURE",
+            "Timestamp": "Dec 25 00:01:19",
+            "Event Type": "Sudo Command",
             "Username": "kali",
             "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:55:26",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "Unknown",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:55:36",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:56:01",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 09:56:11",
-            "Event Type": "SUDO_FAILURE",
-            "Username": "Unknown",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "Failed sudo authentication"
-        },
-        {
-            "Timestamp": "Dec 22 10:10:37",
-            "Event Type": "Sensitive sudo command",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "/usr/bin/passwd --status kali"
-        },
-        {
-            "Timestamp": "Dec 22 10:10:55",
-            "Event Type": "Sensitive sudo command",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "/usr/sbin/iptables -L"
-        },
-        {
-            "Timestamp": "Dec 22 10:11:28",
-            "Event Type": "Sensitive sudo command",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "HIGH",
-            "Description": "/usr/sbin/visudo -c"
+            "Severity": "LOW",
+            "Description": "/usr/bin/apt install python3-venv -y",
+            "MITRE Tactic": "Unmapped",
+            "MITRE Technique": "Not classified",
+            "MITRE Technique ID": "N/A",
+            "MITRE Sub-technique": "N/A",
+            "MITRE Sub-technique ID": "N/A"
         }
     ],
     "event_types": {
+        "ssh_persistent_attack_pattern": 1,
         "time_based_ssh_alert": 1,
-        "sudo_failure": 7,
-        "sudo command": 1,
-        "sensitive sudo command": 3
+        "sudo command": 2
+    },
+    "mitre_summary": {
+        "tactics": {
+            "Unmapped": 3,
+            "Credential Access": 1
+        },
+        "techniques": {
+            "Not classified": 3,
+            "Brute Force": 1
+        }
     }
 }

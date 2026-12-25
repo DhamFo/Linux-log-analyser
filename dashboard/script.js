@@ -14,7 +14,76 @@ fetch("../dashboard_data.json")
 		document.getElementById("failed-logins").textContent = summary.failed_login;
 		document.getElementById("suspicious-ips").textContent = summary.suspicious_ip;
 		document.getElementById("sudo-activity").textContent = summary.sudo_events;
+		document.getElementById("mitre-mapped-events").textContent = summary.mitre_mapped_events || 0;
 		
+		const tacticsContainer = document.getElementById("mitre-tactics");
+		const tactics = data.mitre_summary?.tactics || {};
+		
+		
+		tacticsContainer.innerHTML = "<h3>Detected Tactics</h3>";
+		
+		Object.entries(tactics).forEach(([tactic, count]) => {
+			const item = document.createElement("p")
+			item.textContent = `${tactic} : ${count} event(s)`
+			tacticsContainer.appendChild(item)
+		})
+		
+		const mitreTables = document.getElementById("mitre-table-body")
+		
+		mitreTables.innerHTML = ""
+		
+		data.events.forEach(event => {
+
+            		const techniqueID = event["MITRE Technique ID"] || "N/A";
+            		const tactic = event["MITRE Tactic"] || "Unmapped";
+            		const technique = event["MITRE Technique"] || "Not classified";
+            		const subTechniqueID = event["MITRE Sub-technique ID"] || "N/A";
+            		
+            		const row = document.createElement("tr")
+            		
+            		const values = [event["Event Type"], tactic, technique,	techniqueID, subTechniqueID];
+            		
+            		values.forEach((value, index) => {
+            			
+            			const cell = document.createElement("td");            			
+            		
+            			if (index === 3 && techniqueID !== "N/A"){
+            				const link = document.createElement("a")
+            				
+					link.href = `https://attack.mitre.org/techniques/${techniqueID.replace(".", "/")}/`;
+		    			link.textContent = techniqueID;
+					link.target = "_blank";
+					link.rel = "noopener noreferrer";
+					link.style.color = "#38bdf8";
+
+					cell.appendChild(link);
+
+				} else if (index === 4 && subTechniqueID !== "N/A") {
+
+					const link = document.createElement("a");
+
+					link.href = `https://attack.mitre.org/techniques/${subTechniqueID.replace(".", "/")}/`;
+					link.textContent = subTechniqueID;
+					link.target = "_blank";
+					link.rel = "noopener noreferrer";
+					link.style.color = "#38bdf8";
+
+					cell.appendChild(link);
+
+				} else {
+				    cell.textContent = value || "-";
+				}
+
+				row.appendChild(cell);
+			});
+
+			mitreTables.appendChild(row);
+            	});
+            		
+            	if (data.events.length === 0) {
+            		mitreTable.innerHTML = '<tr><td colspan="5">No MITRE events found.</td></tr>';
+        	}	
+            		    		
 		const ctx = document.getElementById("securityChart");
 
 		new Chart(ctx, {

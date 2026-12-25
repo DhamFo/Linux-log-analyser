@@ -144,3 +144,51 @@ canvas {
     background: #374151;
     color: #d1d5db;
 }
+
+.mitre-summary {
+    background: #172438;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.mitre-summary h3 {
+    color: #9caec4;
+}
+
+.mitre-summary p {
+    font-size: 30px;
+    color: #38bdf8;
+    margin-top: 10px;
+}
+
+#mitre-tactics {
+    margin: 20px 0;
+}
+
+#mitre-tactics p {
+    padding: 12px;
+    margin: 8px 0;
+    background: #172438;
+    border-left: 4px solid #38bdf8;
+    border-radius: 5px;
+}
+
+#mitre-table-body td {
+    padding: 14px;
+    border-bottom: 1px solid #34445c;
+}
+
+#mitre-table-body a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#mitre-table-body a:hover {
+    text-decoration: underline;
+}
+
+.panel h3 {
+    margin-bottom: 12px;
+}
+
