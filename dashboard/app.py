@@ -31,17 +31,36 @@ def generate_dashboard_data():
 		not in ("", "local", "unknown")
 	}
 
+	mitre_tactics = Counter(
+		row.get("MITRE Tactic", "Unmapped").strip() or "UNMAPPED"
+		for row in events
+	)
+	
+	mitre_techniques = Counter(
+		row.get("MITRE Technique", "N/A").strip() or "N/A"
+		for row in events
+	)
+	
 	summary = {
 		"total_events": len(events),
 		"failed_login":failed_login,
 		"suspicious_ip": len(suspicious_ips),
-		"sudo_events": sudo_events
+		"sudo_events": sudo_events,
+		"mitre_mapped_events":sum(
+			1 for row in events
+			if row.get("MITRE Technique ID", "N/A").strip()
+			not in ("", "N/A", "Unmapped")
+		)
 	}
 
 	return {
 		"summary": summary,
 		"events": events,
-		"event_types":dict(Counter(event_types))
+		"event_types":dict(Counter(event_types)),
+		"mitre_summary":{
+			"tactics": dict(mitre_tactics),
+            		"techniques": dict(mitre_techniques)
+		}
 	}
 
 if __name__== "__main__":
@@ -58,3 +77,8 @@ if __name__== "__main__":
 
 	for key, value in data["summary"].items():
 		print(f"{key}: {value}")
+		
+	print("\n===== MITRE ATT&CK SUMMARY =====")
+
+	for tactic, count in data["mitre_summary"]["tactics"].items():
+		print(f"{tactic}: {count}")
