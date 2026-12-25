@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta
 from collections import Counter
 import ipaddress
+import json
+import os
 
 INCIDENT_GAP = timedelta(minutes=30)
 
@@ -193,3 +195,42 @@ def display_incident_report(incidents):
 	print("Last Seen:", incident["Last Seen"] or "Unknown")
 
 	print("--------------------------------------------")
+	
+	
+def export_incident_reports(incidents):
+	
+	os.makedirs("reports/incidents", exist_ok=True)
+	
+	for incident in incidents:
+		
+		filename = (f"reports/incidents/{incident["Incident ID"]}.json")
+		
+		report = {
+			"Incident ID":incident["Incident ID"],
+			"Incident Type":incident["Incident Type"],
+			"Source IP":incident["Source IP"],
+			"Severity":incident["Severity"],
+			"Total Events":incident["Total Events"],
+			"First Seen":(incident["First Seen"].isoformat() if incident["First Seen"] else "UNKNOWN"),
+			"Last Seen":(incident["Last Seen"].isoformat() if incident["Last Seen"] else "UNKNOWN"),
+			"Event Counts":dict(incident["Event Counts"]),
+			"Timeline":[
+				{
+					"Timestamp":(event["_datetime"].isoformat() if event["_datetime"] else "UNKNOWN"),
+					"Event Type": event["Event Type"],
+					"Username": event.get("Username", "Unknown"),
+					"Source IP": event["Source IP"],
+					"Severity": event.get("Severity", "UNKNOWN"),
+					"Description": event.get("Description", "")
+				}
+				for event in incident["Timeline"]		
+			
+			]
+		
+		}
+		
+		with open(filename, "w", encoding="utf-8") as file:
+			json.dump(report, file, indent=4)
+
+		print(f"Incident report saved: {filename}")
+

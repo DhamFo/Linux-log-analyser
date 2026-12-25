@@ -5,7 +5,7 @@ from threat_intel import check_ip_reputation
 from sudo_monitor import monitor_sudo_activity
 from csv_reporter import export_security_report	
 from collections import Counter,defaultdict, deque
-from incident_investigator import investigate_incidents, display_incident_report
+from incident_investigator import investigate_incidents, display_incident_report,export_incident_reports
 
 log_file = "sample_logs/ssh_real.log"
 
@@ -442,7 +442,7 @@ print("\nStarting Incident Investigation...")
 incidents = investigate_incidents(security_events)
 
 display_incident_report(incidents)
-
+export_incident_reports(incidents)
 # Generate CSV report
 
 export_security_report(security_events)
