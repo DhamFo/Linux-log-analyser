@@ -1,12 +1,13 @@
 import os
 import csv
+from mitre_mapper import map_mitre_technique
 from collections import Counter
 from datetime import datetime
 
 REPORT_DIR = "reports"
 REPORT_FILE = os.path.join(REPORT_DIR , "security_report.csv")
 
-FIELDS = ["Timestamp", "Event Type", "Username", "Source IP", "Severity", "Description"]
+FIELDS = ["Timestamp", "Event Type", "Username", "Source IP", "Severity", "Description", "MITRE Tactic", "MITRE Technique", "MITRE Technique ID", "MITRE Sub-technique", "MITRE Sub-technique ID"]
 
 def export_security_report(events):
 
@@ -18,6 +19,18 @@ def export_security_report(events):
 		writer.writeheader()
 
 		for event in events:
+
+			event_type = event.get("Event Type", "")
+
+			mitre = map_mitre_technique(event_type)
+
+			event["MITRE Tactic"] = mitre["tactic"]
+			event["MITRE Technique"] = mitre["technique"]
+			event["MITRE Technique ID"] = mitre["technique_id"]
+			event["MITRE Sub-technique"] = mitre["sub_technique"] or "N/A"
+			event["MITRE Sub-technique ID"] = mitre["sub_technique_id"] or "N/A"
+			
+
 			writer.writerow(event)
 
 	print("\n===== CSV SECURITY REPORT =====")
