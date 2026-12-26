@@ -1,0 +1,36 @@
+{
+    "Incident ID": "INC-AFE5536D",
+    "Incident Type": "Persistent SSH Attack",
+    "Source IP": "203.0.113.50",
+    "Severity": "HIGH",
+    "Total Events": 1,
+    "First Seen": "2026-12-24T10:14:01",
+    "Last Seen": "2026-12-24T10:14:01",
+    "Event Counts": {
+        "SSH_PERSISTENT_ATTACK_PATTERN": 1
+    },
+    "Timeline": [
+        {
+            "Timestamp": "2026-12-24T10:14:01",
+            "Event Type": "SSH_PERSISTENT_ATTACK_PATTERN",
+            "Username": "Multiple/Unknown",
+            "Source IP": "203.0.113.50",
+            "Severity": "HIGH",
+            "Description": "12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00"
+        }
+    ],
+    "Conclusion": "Security events were detected. Further manual investigation is recommended.",
+    "Recommended Actions": [
+        "Review the collected security events.",
+        "Verify affected usernames and source IP addresses.",
+        "Correlate with additional system logs."
+    ],
+    "Status": "OPEN",
+    "Evidence": [
+        {
+            "Timestamp": "2026-12-24 10:14:01",
+            "Event": "SSH_PERSISTENT_ATTACK_PATTERN",
+            "Description": "12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00"
+        }
+    ]
+}

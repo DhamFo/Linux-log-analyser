@@ -1,0 +1,36 @@
+{
+    "Incident ID": "INC-1747AC6C",
+    "Incident Type": "SSH Security Incident",
+    "Source IP": "192.168.1.70",
+    "Severity": "HIGH",
+    "Total Events": 1,
+    "First Seen": "2026-12-23T12:00:40",
+    "Last Seen": "2026-12-23T12:00:40",
+    "Event Counts": {
+        "TIME_BASED_SSH_ALERT": 1
+    },
+    "Timeline": [
+        {
+            "Timestamp": "2026-12-23T12:00:40",
+            "Event Type": "TIME_BASED_SSH_ALERT",
+            "Username": "kali",
+            "Source IP": "192.168.1.70",
+            "Severity": "HIGH",
+            "Description": "5 failed login attempts within the detection window"
+        }
+    ],
+    "Conclusion": "Security events were detected. Further manual investigation is recommended.",
+    "Recommended Actions": [
+        "Review the collected security events.",
+        "Verify affected usernames and source IP addresses.",
+        "Correlate with additional system logs."
+    ],
+    "Status": "OPEN",
+    "Evidence": [
+        {
+            "Timestamp": "2026-12-23 12:00:40",
+            "Event": "TIME_BASED_SSH_ALERT",
+            "Description": "5 failed login attempts within the detection window"
+        }
+    ]
+}

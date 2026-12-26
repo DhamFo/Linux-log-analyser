@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from collections import Counter
+import hashlib
 import ipaddress
 import json
 import os
@@ -54,6 +55,14 @@ def classify_incidents(event):
 
 	return "General Security Incident"
 
+
+def generate_incident_id(incident_type, source_ip, first_seen):
+
+	identity = (f"{incident_type} | {source_ip} | {first_seen}")
+	
+	incident_hash = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:8].upper()
+	
+	return f"INC-{incident_hash}"
 
 def investigate_incidents(security_events):
 
@@ -135,7 +144,7 @@ def investigate_incidents(security_events):
 		timestamps = [ e["_datetime"] for e in events if e["_datetime"] is not None]
 		
 		incident = {
-			"Incident ID":f"INC-{index:03d}",
+			"Incident ID":generate_incident_id(classify_incidents(events), group["source_ip"], min((e["_datetime"] for e in events if e["_datetime"]), default="UNKNOWN")),
 			"Incident Type":classify_incidents(events),
 			"Source IP":group["source_ip"],
 			"Severity":highest_severity,
