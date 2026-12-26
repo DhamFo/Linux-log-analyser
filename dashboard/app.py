@@ -1,5 +1,6 @@
 import os
 import csv
+import glob
 import json
 from collections import Counter
 
@@ -11,6 +12,21 @@ def generate_dashboard_data():
 	with open(REPORT_FILE, "r", newline = "") as file:
 
 		events = list(csv.DictReader(file))
+
+	incident_files = glob.glob(os.path.join(BASE_DIR, "reports", "incidents", "INC-*.json"))
+	
+	incidents = []
+	
+	for incident_file in incident_files:
+	
+		try:
+			with open(incident_file, "r", enccoding = "utf-8") as file:
+			
+				incident = json.load(file)
+				incidents.append(incident)
+		except (json.JSONDecodeError, OSError) as error:
+			print(f"Could not load {incident_file}: {error}")
+			
 
 	event_types = [row.get("Event Type", "").strip().lower() for row in events]
 
@@ -60,7 +76,8 @@ def generate_dashboard_data():
 		"mitre_summary":{
 			"tactics": dict(mitre_tactics),
             		"techniques": dict(mitre_techniques)
-		}
+		},
+		"incidents":incidents
 	}
 
 if __name__== "__main__":
