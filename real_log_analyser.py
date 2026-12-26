@@ -5,7 +5,7 @@ from threat_intel import check_ip_reputation
 from sudo_monitor import monitor_sudo_activity
 from csv_reporter import export_security_report	
 from collections import Counter,defaultdict, deque
-from incident_investigator import investigate_incidents, display_incident_report,export_incident_reports
+from incident_investigator import investigate_incidents, display_incident_report, export_incident_reports, update_incident_status
 
 log_file = "sample_logs/ssh_real.log"
 

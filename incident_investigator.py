@@ -149,6 +149,8 @@ def investigate_incidents(security_events):
 		incidents.append(incident)
 		
 	add_investigation_assessment(incidents)
+	apply_incident_status(incidents)
+	
 	return incidents
 	
 def display_incident_report(incidents):
@@ -345,4 +347,69 @@ def add_investigation_assessment(incidents):
 		incident["Recommended Actions"] = actions
 		incident["Status"] = "OPEN"
 
+	return incidents
+
+
+STATUS_FILE = "reports/incident.json"
+VALID_STATUSES = ["OPEN", "INVESTIGATING", "CLOSED"]
+
+def load_incident_status():
+
+	os.makedirs("reports", exist_ok=True)
+	
+	if not os.path.exists(STATUS_FILE):
+		return{}
+		
+	try:
+		with open(STATUS_FILE, "r", encoding="utf-8") as file:
+			return json.load(file)
+			
+	except (json.JSONDecodeError, OSError):
+		print("Warning: Could not read incident status file.")
+		return{}
+		
+def update_incident_status(incident_id, new_status, incidents):
+
+	new_status = new_status.upper()
+	
+	if new_status not in VALID_STATUSES:
+		print("Invalid Status")
+		return False
+		
+	target_incident = None
+	for incident in incidents:
+	
+		if incident["Incident ID"] == incident_id:
+			target_incident = incident
+			break
+	if target_incident is None:
+		print("Incident ID not found.")
+		return False
+	
+	statuses = load_incident_status()
+	
+	statuses[incident_id] = new_status
+	
+	os.makedirs("reports", exist_ok=True)
+	
+	with open(STATUS_FILE, "w", encoding="utf-8") as file:
+		
+		json.dump(statuses, file, indent=4)
+		
+	target_incident["Status"] = new_status
+		
+	print(f"{incident_id} status updated to {new_status}")
+	return True
+
+
+def apply_incident_status(incidents):
+
+	statuses = load_incident_status()
+	
+	for incident in incidents:
+	
+		incident_id = incident["Incident ID"]
+		
+		incident["Status"] = statuses.get(incident_id, "OPEN")
+		
 	return incidents
