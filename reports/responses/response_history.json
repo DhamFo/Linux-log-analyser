@@ -1,0 +1,56 @@
+[
+    {
+        "Incident ID": "INC-1747AC6C",
+        "Incident Type": "SSH Security Incident",
+        "Severity": "HIGH",
+        "Source IP": "192.168.1.70",
+        "Response Timestamp": "2026-12-26T08:19:02.498388-05:00",
+        "Response Mode": "SIMULATION_ONLY",
+        "Total Actions": 3,
+        "Response Actions": [
+            {
+                "Action": "SIMULATED_IP_BLOCK",
+                "Target": "192.168.1.70",
+                "Reason": "Suspicious SSH attack detected",
+                "Status": "SIMULATED"
+            },
+            {
+                "Action": "INCREASE_MONITORING",
+                "Target": "192.168.1.70",
+                "Reason": "Repeated SSH login failure detected.",
+                "Status": "SIMULATED"
+            },
+            {
+                "Action": "ESCALATE_INCIDENT",
+                "Target": "INC-1747AC6C",
+                "Reason": "High severity incident requires analyst attention.",
+                "Status": "SIMULATED"
+            }
+        ],
+        "Response Status": "SIMULATED"
+    },
+    {
+        "Incident ID": "INC-AFE5536D",
+        "Incident Type": "Persistent SSH Attack",
+        "Severity": "HIGH",
+        "Source IP": "203.0.113.50",
+        "Response Timestamp": "2026-12-26T08:19:02.502173-05:00",
+        "Response Mode": "SIMULATION_ONLY",
+        "Total Actions": 2,
+        "Response Actions": [
+            {
+                "Action": "SIMULATED_IP_BLOCK",
+                "Target": "203.0.113.50",
+                "Reason": "Suspicious SSH attack detected",
+                "Status": "SIMULATED"
+            },
+            {
+                "Action": "ESCALATE_INCIDENT",
+                "Target": "INC-AFE5536D",
+                "Reason": "Persistent SSH attack pattern detected.",
+                "Status": "SIMULATED"
+            }
+        ],
+        "Response Status": "SIMULATED"
+    }
+]

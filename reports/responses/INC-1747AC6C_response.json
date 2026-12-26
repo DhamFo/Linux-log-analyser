@@ -1,0 +1,30 @@
+{
+    "Incident ID": "INC-1747AC6C",
+    "Incident Type": "SSH Security Incident",
+    "Severity": "HIGH",
+    "Source IP": "192.168.1.70",
+    "Response Timestamp": "2026-12-26T08:19:02.498388-05:00",
+    "Response Mode": "SIMULATION_ONLY",
+    "Total Actions": 3,
+    "Response Actions": [
+        {
+            "Action": "SIMULATED_IP_BLOCK",
+            "Target": "192.168.1.70",
+            "Reason": "Suspicious SSH attack detected",
+            "Status": "SIMULATED"
+        },
+        {
+            "Action": "INCREASE_MONITORING",
+            "Target": "192.168.1.70",
+            "Reason": "Repeated SSH login failure detected.",
+            "Status": "SIMULATED"
+        },
+        {
+            "Action": "ESCALATE_INCIDENT",
+            "Target": "INC-1747AC6C",
+            "Reason": "High severity incident requires analyst attention.",
+            "Status": "SIMULATED"
+        }
+    ],
+    "Response Status": "SIMULATED"
+}
