@@ -20,7 +20,7 @@ def generate_dashboard_data():
 	for incident_file in incident_files:
 	
 		try:
-			with open(incident_file, "r", enccoding = "utf-8") as file:
+			with open(incident_file, "r", encoding = "utf-8") as file:
 			
 				incident = json.load(file)
 				incidents.append(incident)

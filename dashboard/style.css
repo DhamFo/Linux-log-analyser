@@ -192,3 +192,35 @@ canvas {
     margin-bottom: 12px;
 }
 
+#incident-table-body details {
+    padding: 10px;
+    background: #172438;
+    border-radius: 6px;
+}
+
+#incident-table-body summary {
+    color: #38bdf8;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#incident-table-body details p {
+    margin: 12px 0;
+    color: #d1d5db;
+}
+
+#incident-table-body details h4 {
+    color: #38bdf8;
+    margin: 15px 0 8px;
+}
+
+#incident-table-body details ul {
+    padding-left: 25px;
+    color: #cbd5e1;
+}
+
+#incident-table-body details li {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}

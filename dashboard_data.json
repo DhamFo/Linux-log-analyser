@@ -1,9 +1,9 @@
 {
     "summary": {
-        "total_events": 4,
+        "total_events": 2,
         "failed_login": 2,
         "suspicious_ip": 2,
-        "sudo_events": 2,
+        "sudo_events": 0,
         "mitre_mapped_events": 1
     },
     "events": [
@@ -32,47 +32,94 @@
             "MITRE Technique ID": "T1110",
             "MITRE Sub-technique": "Password guessing",
             "MITRE Sub-technique ID": "T1110.001"
-        },
-        {
-            "Timestamp": "Dec 25 00:00:23",
-            "Event Type": "Sudo Command",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "LOW",
-            "Description": "/usr/bin/apt update",
-            "MITRE Tactic": "Unmapped",
-            "MITRE Technique": "Not classified",
-            "MITRE Technique ID": "N/A",
-            "MITRE Sub-technique": "N/A",
-            "MITRE Sub-technique ID": "N/A"
-        },
-        {
-            "Timestamp": "Dec 25 00:01:19",
-            "Event Type": "Sudo Command",
-            "Username": "kali",
-            "Source IP": "LOCAL",
-            "Severity": "LOW",
-            "Description": "/usr/bin/apt install python3-venv -y",
-            "MITRE Tactic": "Unmapped",
-            "MITRE Technique": "Not classified",
-            "MITRE Technique ID": "N/A",
-            "MITRE Sub-technique": "N/A",
-            "MITRE Sub-technique ID": "N/A"
         }
     ],
     "event_types": {
         "ssh_persistent_attack_pattern": 1,
-        "time_based_ssh_alert": 1,
-        "sudo command": 2
+        "time_based_ssh_alert": 1
     },
     "mitre_summary": {
         "tactics": {
-            "Unmapped": 3,
+            "Unmapped": 1,
             "Credential Access": 1
         },
         "techniques": {
-            "Not classified": 3,
+            "Not classified": 1,
             "Brute Force": 1
         }
-    }
+    },
+    "incidents": [
+        {
+            "Incident ID": "INC-1747AC6C",
+            "Incident Type": "SSH Security Incident",
+            "Source IP": "192.168.1.70",
+            "Severity": "HIGH",
+            "Total Events": 1,
+            "First Seen": "2026-12-23T12:00:40",
+            "Last Seen": "2026-12-23T12:00:40",
+            "Event Counts": {
+                "TIME_BASED_SSH_ALERT": 1
+            },
+            "Timeline": [
+                {
+                    "Timestamp": "2026-12-23T12:00:40",
+                    "Event Type": "TIME_BASED_SSH_ALERT",
+                    "Username": "kali",
+                    "Source IP": "192.168.1.70",
+                    "Severity": "HIGH",
+                    "Description": "5 failed login attempts within the detection window"
+                }
+            ],
+            "Conclusion": "Security events were detected. Further manual investigation is recommended.",
+            "Recommended Actions": [
+                "Review the collected security events.",
+                "Verify affected usernames and source IP addresses.",
+                "Correlate with additional system logs."
+            ],
+            "Status": "OPEN",
+            "Evidence": [
+                {
+                    "Timestamp": "2026-12-23 12:00:40",
+                    "Event": "TIME_BASED_SSH_ALERT",
+                    "Description": "5 failed login attempts within the detection window"
+                }
+            ]
+        },
+        {
+            "Incident ID": "INC-AFE5536D",
+            "Incident Type": "Persistent SSH Attack",
+            "Source IP": "203.0.113.50",
+            "Severity": "HIGH",
+            "Total Events": 1,
+            "First Seen": "2026-12-24T10:14:01",
+            "Last Seen": "2026-12-24T10:14:01",
+            "Event Counts": {
+                "SSH_PERSISTENT_ATTACK_PATTERN": 1
+            },
+            "Timeline": [
+                {
+                    "Timestamp": "2026-12-24T10:14:01",
+                    "Event Type": "SSH_PERSISTENT_ATTACK_PATTERN",
+                    "Username": "Multiple/Unknown",
+                    "Source IP": "203.0.113.50",
+                    "Severity": "HIGH",
+                    "Description": "12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00"
+                }
+            ],
+            "Conclusion": "Security events were detected. Further manual investigation is recommended.",
+            "Recommended Actions": [
+                "Review the collected security events.",
+                "Verify affected usernames and source IP addresses.",
+                "Correlate with additional system logs."
+            ],
+            "Status": "OPEN",
+            "Evidence": [
+                {
+                    "Timestamp": "2026-12-24 10:14:01",
+                    "Event": "SSH_PERSISTENT_ATTACK_PATTERN",
+                    "Description": "12 failed SSH attempts across 3 five-minute intervals. Attack duration: 0:13:00"
+                }
+            ]
+        }
+    ]
 }

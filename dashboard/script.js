@@ -78,10 +78,106 @@ fetch("../dashboard_data.json")
 			});
 
 			mitreTables.appendChild(row);
+			
+			const incidentTable = document.getElementById("incident-table-body")
+			const incidents = data.incidents || []
+			
+			incidentTable.innerHTML = "";
+			
+			if (incidents.length === 0) {
+            			incidentTable.innerHTML = `
+                			<tr>
+                    				<td colspan="8">No incidents found.</td>
+                			</tr>`;
+        		}
+        		
+        		incidents.forEach(incident => {
+        			const row = document.createElement("tr")
+        			
+        			const values = [
+        				incident["Incident ID"], 
+					incident["Incident Type"],
+					incident["Source IP"], 
+					incident["Severity"], 
+					incident["Total Events"], 
+					incident["First Seen"], 
+					incident["Last Seen"], 
+					incident["Status"], 
+				]
+        		
+        			values.forEach((value, index) => {
+        				const cell = document.createElement("td")
+        		
+        				if(index === 3 || index === 7){
+        					const badge = document.createElement("span")
+        					const badgeValue = String(value || "UNKNOWN").toLowerCase();
+        					
+        					badge.className = "severity " + badgeValue;
+                    				badge.textContent = value || "UNKNOWN";
+                    				
+                    				cell.appendChild(badge);
+        				}else{
+        					cell.textContent = value ?? "-";
+        				}
+   					
+   					row.appendChild(cell)     				
+        			})
+        			incidentTable.appendChild(row)
+        			
+        			const detailsRow = document.createElement("tr");
+				const detailsCell = document.createElement("td");
+				detailsCell.colSpan = 8;
+
+				const details = document.createElement("details");
+				const heading = document.createElement("summary");
+				heading.textContent = "View investigation details";
+				
+				const conclusion = document.createElement("p");
+            			conclusion.textContent = "Conclusion: " + (incident["Conclusion"] || "Not available");
+            			
+				const evidenceHeading = document.createElement("h4");
+				evidenceHeading.textContent = "Evidence";
+				
+				const evidenceList = document.createElement("ul");
+				
+				(incident["Evidence"] || []).forEach(item => {
+					const li = document.createElement("li");
+					li.textContent = typeof item === "string" ? item : JSON.stringify(item);
+					evidenceList.appendChild(li);
+				});
+				
+				const timelineHeading = document.createElement("h4");
+            			timelineHeading.textContent = "Incident Timeline";
+            			
+            			const timelineList = document.createElement("ul");
+            			
+            			(incident["Timeline"] || []).forEach(event => {
+					const li = document.createElement("li");
+
+					li.textContent =
+					    `${event.Timestamp || "-"} | ` +
+					    `${event["Event Type"] || "-"} | ` +
+					    `${event.Username || "-"} | ` +
+					    `${event.Severity || "-"}`;
+
+					timelineList.appendChild(li);
+				});
+				
+				details.appendChild(heading)
+				details.appendChild(conclusion)
+				details.appendChild(evidenceHeading)
+				details.appendChild(timelineHeading)
+				details.appendChild(timelineList)
+				
+				detailsCell.appendChild(details)
+				detailsRow.appendChild(detailsCell)
+				incidentTable.appendChild(detailsRow)
+        		})
+        		
             	});
             		
             	if (data.events.length === 0) {
-            		mitreTable.innerHTML = '<tr><td colspan="5">No MITRE events found.</td></tr>';
+            		mitreTables.innerHTML = '<tr><td colspan="5">No MITRE events found.</td></tr>';
         	}	
             		    		
 		const ctx = document.getElementById("securityChart");
